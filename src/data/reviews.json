@@ -1,18 +1,18 @@
 {
   "_comment": "Single source of review data for the whole site: the Reviews section on every page and the AggregateRating in the JSON-LD both read from here. Refresh from Google with: npm run reviews:refresh (then commit).",
-  "fetchedAt": "2026-11-09",
+  "fetchedAt": "2026-11-16",
   "reviews": [
     {
-      "author": "Michelle Espinal",
+      "author": "Expedition",
       "rating": 5,
       "lang": "en",
       "text": {
-        "en": "Leo is super dependable! Super fast response and very fair pricing! Will always use Bonet plumbing for any plumbing issues in the future!",
-        "es": "¡Leo es súper confiable! ¡Respuesta rapidísima y precios muy justos! ¡Siempre recurriré a Bonet Plumbing para cualquier problema de plomería en el futuro!"
+        "en": "⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐ 10 STARS FOR LEO AND BONET PLUMBING!\n\nWe had an excellent experience with Bonet Plumbing. From the very beginning, our inquiry about pricing and services was answered quickly, and the entire process was professional and easy.\n\nLeo was wonderful! He was pleasant, polite, professional, and clearly knew exactly what he was doing. He took care of the job efficiently, completed the work in a timely manner, and made sure everything was done right.\n\nIt is refreshing to work with someone who is knowledgeable, dependable, courteous, and takes pride in his work. We were extremely pleased with the service we received and would absolutely hire Leo and Bonet Plumbing again.\n\nIf Google allowed 10 stars, we would give them all 10! ⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐\n\nHighly recommend Bonet Plumbing—and especially Leo. Job well done!",
+        "es": "⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐ ¡10 ESTRELLAS PARA LEO Y BONET PLUMBING!\n\nTuvimos una experiencia excelente con Bonet Plumbing. Desde el principio, respondieron rápidamente a nuestra consulta sobre precios y servicios, y todo el proceso fue profesional y sencillo.\n\n¡Leo fue maravilloso! Fue amable, educado, profesional y demostró un gran conocimiento de su trabajo. Realizó el trabajo con eficiencia, lo completó a tiempo y se aseguró de que todo quedara perfecto.\n\nEs un placer trabajar con alguien tan competente, confiable, cortés y que se enorgullece de su trabajo. Quedamos sumamente satisfechos con el servicio recibido y sin duda volveríamos a contratar a Leo y Bonet Plumbing.\n\nSi Google permitiera 10 estrellas, ¡les daríamos las 10! ⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐\n\nRecomiendo ampliamente a Bonet Plumbing, y en especial a Leo. ¡Excelente trabajo!"
       },
-      "publishedAt": "2026-04-29",
-      "reviewUrl": "https://www.google.com/maps/reviews/data=!4m6!14m5!1m4!2m3!1sCi9DQUlRQUNvZENodHljRjlvT25CbFRrdDRYMmg0V1ZwVVVUTnZOSHAwTWxwbE9YYxAB!2m1!1s0xae1014bb0c077d09:0x2b4e3bf11b0e21fd",
-      "avatarUrl": "https://lh3.googleusercontent.com/a/ACg8ocJBx7Ca8zOpIwN1yJ569tBzfzt4TuNHdSeXgvECYgY5GGYOMg=s128-c0x00000000-cc-rp-mo"
+      "publishedAt": "2026-08-14",
+      "reviewUrl": "https://www.google.com/maps/reviews/data=!4m6!14m5!1m4!2m3!1sCi9DQUlRQUNvZENodHljRjlvT2poQlpVcFRiRGRpTWpsc00wY3dlbTQzYURKVU9HYxAB!2m1!1s0xae1014bb0c077d09:0x2b4e3bf11b0e21fd",
+      "avatarUrl": "https://lh3.googleusercontent.com/a/ACg8ocIrzB4mbJRt8Zcs8KfOsADxKIiR3xFElwoQPx3K2wIjhv_ucQ=s128-c0x00000000-cc-rp-mo"
     },
     {
       "author": "Sharon Gryskiewicz",
