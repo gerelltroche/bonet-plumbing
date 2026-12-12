@@ -19,10 +19,7 @@ export interface Closure {
   reopensAt: string;
 }
 
-export const CLOSURE: Closure | null = {
-  startsAt: "2026-11-04T00:00:00-05:00",
-  reopensAt: "2026-11-16T00:00:00-05:00",
-};
+export const CLOSURE: Closure | null = null;
 
 const TZ = "America/New_York";
 
