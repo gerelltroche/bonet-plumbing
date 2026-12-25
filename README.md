@@ -65,7 +65,12 @@ form shows a field missing from that list. To add a field, add it to
 
 **Analytics.** GA4 is set up in Layout. Key events: `call_click` and
 `text_click` (any `tel:`/`sms:` tap) and `generate_lead` (fired by the success
-page only after a real form submission).
+page only after a real form submission, with the chosen `service`). Each one
+also has to be starred as a key event in GA4 Admin > Events before Google Ads
+can import it. Don't use GA4's automatic `form_submit`: it counts attempts.
+Ad and campaign tags (`gclid`, `utm_*`) are remembered for the visit and
+added to the `page` field of every quote form, so each lead email shows its
+source.
 
 **Reviews.** `src/data/reviews.json` is the only source of review data; the
 Reviews section, the form rating line and the JSON-LD all read it through

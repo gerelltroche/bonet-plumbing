@@ -43,8 +43,10 @@ const { t } = useI18n(Astro.url);
   try {
     var leadPage = sessionStorage.getItem('lead-page');
     if (leadPage) {
+      var leadService = sessionStorage.getItem('lead-service');
       sessionStorage.removeItem('lead-page');
-      gtag('event', 'generate_lead', { form_page: leadPage, page_location: location.href });
+      sessionStorage.removeItem('lead-service');
+      gtag('event', 'generate_lead', { form_page: leadPage, service: leadService || undefined, page_location: location.href });
     }
   } catch (_) {}
 </script>

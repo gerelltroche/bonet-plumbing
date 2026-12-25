@@ -114,11 +114,26 @@ const specialHours = CLOSURE
         var a = e.target.closest && e.target.closest('a[href^="tel:"], a[href^="sms:"]');
         if (a) gtag('event', a.protocol === 'tel:' ? 'call_click' : 'text_click', { page_location: location.href });
       });
+      // Remember the ad click or tagged link that started this visit, so a lead sent from a later page
+      // still shows where it came from. Per tab only; a newer tagged link replaces an older one.
+      var adParams = /[?&](gclid|gbraid|wbraid|utm_[a-z]+)=/;
+      try { if (adParams.test(location.search)) sessionStorage.setItem('lead-source', location.search); } catch (_) {}
       // A quote form was submitted from this page; the success page reads this to fire generate_lead
       // only after a real submission (not on a reload or a direct visit).
+      // getAttribute, not form.name: the forms have a field called "name", which shadows it.
       document.addEventListener('submit', function (e) {
-        if (e.target.name !== 'contact') return;
-        try { sessionStorage.setItem('lead-page', location.href); } catch (_) {}
+        var form = e.target;
+        if (form.getAttribute('name') !== 'contact') return;
+        var source = location.search;
+        try { if (!adParams.test(source)) source = sessionStorage.getItem('lead-source') || source; } catch (_) {}
+        // Runs before the browser collects the fields, so Leo's submission shows page + source.
+        var page = form.querySelector('input[name="page"]');
+        if (page) page.value = location.pathname + source;
+        var service = form.querySelector('[name="service"]');
+        try {
+          sessionStorage.setItem('lead-page', location.href);
+          sessionStorage.setItem('lead-service', (service && service.value) || '');
+        } catch (_) {}
       });
     </script>
 

@@ -47,7 +47,7 @@ const { t, l } = useI18n(Astro.url);
       </div>
 
       <div class="lg:col-start-2 lg:row-start-1 lg:row-span-2 bg-surface border border-border rounded-xl shadow-lg p-5 md:p-7">
-        <!-- QuoteForm adds a hidden "page" input; the script at the bottom appends the query string. -->
+        <!-- QuoteForm adds a hidden "page" input; Layout's submit handler appends the ad or link source. -->
         <QuoteForm id={`${id}-form`} action={l(t.quote.thankYouPath)}>
           <div class="space-y-4">
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -135,10 +135,3 @@ const { t, l } = useI18n(Astro.url);
   </main>
   <Footer quoteHref={`#${id}-form`} />
 </Layout>
-
-<script>
-  // Static build can't see the query string; add it so Leo's submission shows
-  // which link (GBP, Ads) the lead came from.
-  const page = document.querySelector<HTMLInputElement>('#quote-form input[name="page"]');
-  if (page) page.value = location.pathname + location.search;
-</script>
