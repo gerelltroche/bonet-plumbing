@@ -1,0 +1,217 @@
+---
+// Unlisted page for Leo and Gerell: the order of the first ad spend and what
+// to look for at each point. Same setup as /preview/ads/ (noindexed, no
+// analytics, not in the sitemap, linked from nowhere). Anyone with the URL can
+// open it. Don't link it from /preview/ads/, which Leo sees first.
+import Layout from "../../../layouts/Layout.astro";
+
+interface Step {
+  /** Total of our own money spent by the end of this step. */
+  spent: string;
+  when: string;
+  title: string;
+  what: string;
+  leo?: string[];
+  gerell?: string[];
+  look: string[];
+  next: { label: string; text: string }[];
+}
+
+const steps: Step[] = [
+  {
+    spent: "$0",
+    when: "Before anything runs",
+    title: "Get the answers and test the phone",
+    what: "Ads only send people to Leo. This makes sure that when they show up, the page is true, the lead reaches him, and we can count it.",
+    leo: [
+      "Say how often same-day is realistic",
+      "Set prices for the three water heater options, installed",
+      "Work out what he keeps on a basic tank swap after the tank, parts and gas",
+      "Send photos of water heaters he's put in",
+    ],
+    gerell: ["Send a real test quote through the site", "Mark quote requests as a key event in Analytics", "Put Leo's prices and photos on the page and turn it on"],
+    look: ["The test quote reaches Leo's phone", "The test shows up in Analytics as one lead", "We know what Leo keeps per job. Every decision below uses that number."],
+    next: [{ label: "Move on when", text: "all three are true." }],
+  },
+  {
+    spent: "$0",
+    when: "Same week",
+    title: "Open the accounts",
+    what: "Leo owns the accounts, Gerell runs them. We also start the Local Services paperwork now, because Google checks license, insurance and background first and that can take a while.",
+    leo: ["Open Google Ads from the $500 offer on his Business Profile, with his card", "Add Gerell as an admin", "Send in license, insurance and ID for Local Services"],
+    gerell: ["Connect Analytics and turn on call reporting", "Build the water heater ads and leave them paused", "Ask Google: if Local Services runs at the same time, does Leo still get the $500?"],
+    look: ["The $500 offer shows under Promotions before the first dollar is spent. If it isn't there, spending won't count toward it.", "A clear yes or no from Google on running both"],
+    next: [
+      { label: "If Google says yes", text: "start step 6 as soon as Leo is approved." },
+      { label: "If no, or not sure", text: "hold step 6 until the $500 is in the account." },
+    ],
+  },
+  {
+    spent: "$150",
+    when: "First week of ads",
+    title: "Are the right people clicking?",
+    what: "Water heater ads go on, in English and Spanish, around Avalon Park only. About $25 a day, which is roughly one click a day.",
+    leo: ["Answer every call. A missed one is a wasted click."],
+    gerell: ["Read every search that triggered an ad", "Block the wrong ones, like DIY, parts, jobs and other cities"],
+    look: ["Searches from people who need a water heater replaced", "Clicks from our area", "Not booked jobs yet. This is only about 4 or 5 clicks."],
+    next: [
+      { label: "Mostly good searches", text: "keep going." },
+      { label: "Mostly junk", text: "tighten the search list before spending more." },
+    ],
+  },
+  {
+    spent: "$300",
+    when: "Second week",
+    title: "Is anyone reaching out?",
+    what: "About 9 clicks in. The national average is about $256 for one water heater lead, so one is normal here.",
+    leo: ["Write down every lead: what they needed, the price, booked or not"],
+    gerell: ["Match each lead to its ad", "Check the page on a phone again"],
+    look: ["At least one call, text or quote request", "If Leo quoted and lost it, why: price, timing, or they were just looking"],
+    next: [
+      { label: "One or more", text: "keep going, even if it didn't book." },
+      { label: "None", text: "pause for a day or two and change the ad or the page. Then turn it back on, because the $500 has a 60-day clock." },
+    ],
+  },
+  {
+    spent: "$550",
+    when: "Weeks three and four",
+    title: "Finish the first round",
+    what: "We go a little past $500 on purpose. Google counts what the ads actually used, not what we loaded.",
+    gerell: ["Confirm the account shows more than $500 used, before tax", "Pause the search ads", "Add it up: leads, booked jobs, what each one cost"],
+    look: ["About 2 leads and maybe 1 booked job, going by averages", "Past $500 inside the 60 days"],
+    next: [
+      { label: "Then", text: "Google adds the $500, usually within 42 days. It expires 60 days after that." },
+      { label: "Don't", text: "call it a win or a loss on one job. It's too few to know." },
+    ],
+  },
+  {
+    spent: "$1,000",
+    when: "About a month",
+    title: "Try paying per lead",
+    what: "Local Services Ads charge when someone calls or messages, not when they click. It covers all plumbing, so drains come in here without us paying for a drain campaign. About $110 a week.",
+    leo: ["Answer fast and ask happy customers for a review. These ads run on both."],
+    gerell: ["Set the weekly limit", "Log every lead next to the search ones"],
+    look: ["About 8 leads and 3 or 4 booked jobs, going by averages", "How many are water heaters and how many are small jobs", "What each booked job cost us"],
+    next: [
+      { label: "None booked after 4 leads", text: "pause and go over the calls together before spending the rest." },
+    ],
+  },
+  {
+    spent: "$1,000",
+    when: "When the credit lands",
+    title: "Use Google's $500",
+    what: "This round is on Google. Run the water heater ads again with everything we fixed the first time.",
+    gerell: ["Put the reminder in: it expires 60 days after it lands", "Set a hard end date, because Google charges Leo's card once it runs out"],
+    look: ["Cheaper leads than the first round", "Enough leads across both rounds to compare with Local Services"],
+    next: [{ label: "Then", text: "sit down together and decide." }],
+  },
+];
+
+const verdicts = [
+  { test: "Less than half of what Leo keeps", act: "Put more into that one.", why: "It pays for itself and leaves money over." },
+  { test: "More than half, but less than what he keeps", act: "Hold the budget where it is.", why: "It works, but barely. Fix the page, price or follow-up first." },
+  { test: "More than what he keeps", act: "Turn that one off.", why: "Every job it brings in loses money." },
+];
+---
+
+<Layout title="The plan for the first $1,000 | Bonet Plumbing" description="Ad plan for Bonet Plumbing." noindex={true} tracked={false} alternateLinks={false} hideCtaBar={true}>
+  <main id="main" class="bg-background">
+    <header class="bg-primary-dark text-white">
+      <div class="max-w-5xl mx-auto px-4 py-10 md:py-14">
+        <h1 class="text-4xl md:text-5xl font-extrabold text-balance">The plan for the first $1,000</h1>
+        <p class="text-white/85 text-lg mt-4 max-w-2xl">One kind of job, in one area, so we get a clear answer: do water heater ads around Avalon Park make Leo money? Drains and repipes stay off until we know.</p>
+
+        <div class="mt-9 max-w-3xl">
+          <div class="flex rounded-lg overflow-hidden text-sm sm:text-base font-bold" role="img" aria-label="$550 on Google search ads, then $450 on Local Services Ads, then $500 from Google">
+            <div class="bg-accent text-primary-dark px-3 sm:px-4 py-4" style="flex:550">$550</div>
+            <div class="bg-white text-primary-dark px-3 sm:px-4 py-4" style="flex:450">$450</div>
+            <div class="bg-primary-light text-white px-3 sm:px-4 py-4 border-l-2 border-dashed border-white/70" style="flex:500">+$500</div>
+          </div>
+          <div class="flex text-xs sm:text-sm text-white/85 mt-2.5 leading-snug" aria-hidden="true">
+            <p class="pr-3" style="flex:550 1 0">Search ads for water heaters</p>
+            <p class="pr-3" style="flex:450 1 0">Local Services, pay per lead</p>
+            <p style="flex:500 1 0">Google's credit, after we spend the first $500</p>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <ol class="max-w-5xl mx-auto px-4">
+      {steps.map((s, i) => (
+        <li class="border-b border-border py-10 md:py-14 md:grid md:grid-cols-[9rem_minmax(0,1fr)] md:gap-10">
+          <div class="mb-5 md:mb-0">
+            <p class="text-3xl font-extrabold text-primary-dark tabular-nums">{s.spent}</p>
+            <p class="text-sm text-text-secondary">spent by the end</p>
+          </div>
+          <div class="min-w-0">
+            <h2 class="text-2xl md:text-3xl font-bold text-text text-balance">{i + 1}. {s.title}</h2>
+            <p class="font-semibold text-primary mt-1">{s.when}</p>
+            <p class="text-text-secondary text-lg mt-3 max-w-2xl">{s.what}</p>
+
+            <div class="mt-6 bg-white border-l-4 border-accent px-5 py-5 max-w-2xl">
+              <h3 class="font-bold text-text text-lg font-body">What we're looking for</h3>
+              <ul class="mt-2 space-y-2 list-disc pl-5 marker:text-accent-dark text-text">
+                {s.look.map((x) => <li>{x}</li>)}
+              </ul>
+            </div>
+
+            <div class="mt-6 grid sm:grid-cols-2 gap-x-10 gap-y-5 max-w-2xl">
+              {[["Leo", s.leo] as const, ["Gerell", s.gerell] as const].map(([who, list]) => list && (
+                <div>
+                  <h3 class="font-bold text-text font-body">{who}</h3>
+                  <ul class="mt-1.5 space-y-1.5 list-disc pl-5 text-text-secondary">
+                    {list.map((x) => <li>{x}</li>)}
+                  </ul>
+                </div>
+              ))}
+            </div>
+
+            <dl class="mt-6 space-y-1.5 max-w-2xl">
+              {s.next.map((n) => (
+                <div><dt class="inline font-bold text-text">{n.label}:</dt>{" "}<dd class="inline text-text-secondary">{n.text}</dd></div>
+              ))}
+            </dl>
+          </div>
+        </li>
+      ))}
+    </ol>
+
+    <section class="bg-white border-b border-border py-12 md:py-16">
+      <div class="max-w-5xl mx-auto px-4">
+        <h2 class="text-3xl font-bold text-text">How we decide</h2>
+        <p class="text-text-secondary text-lg mt-3 max-w-2xl">For search ads and Local Services separately, divide what we spent by the jobs that booked. Compare that to what Leo keeps on a typical job.</p>
+        <dl class="mt-8 divide-y divide-border border-y border-border">
+          {verdicts.map((v) => (
+            <div class="py-5 md:grid md:grid-cols-2 md:gap-10">
+              <dt class="font-bold text-text">{v.test}</dt>
+              <dd class="text-text-secondary mt-1 md:mt-0"><span class="font-bold text-text">{v.act}</span> {v.why}</dd>
+            </div>
+          ))}
+        </dl>
+        <p class="text-text-secondary mt-6 max-w-2xl"><span class="font-bold text-text">Example:</span> say Leo keeps $400 on a tank swap. If ads cost $180 per booked job, put more in. At $300, hold. At $450, stop.</p>
+      </div>
+    </section>
+
+    <section class="py-12 md:py-16">
+      <div class="max-w-5xl mx-auto px-4 md:grid md:grid-cols-2 md:gap-14">
+        <div>
+          <h2 class="text-3xl font-bold text-text">Write this down for every lead</h2>
+          <ul class="mt-5 space-y-2 list-disc pl-5 marker:text-accent-dark text-text text-lg">
+            <li>Where it came from</li>
+            <li>What they needed</li>
+            <li>What Leo quoted</li>
+            <li>Booked or not, and why not</li>
+            <li>What he got paid and what he kept</li>
+          </ul>
+        </div>
+        <div class="mt-10 md:mt-0">
+          <h2 class="text-3xl font-bold text-text">What this won't tell us</h2>
+          <p class="text-text-secondary text-lg mt-5">$1,000 buys around 10 leads. That's enough to see if we're close, not enough to promise a monthly income. The lead and booking numbers here are national averages, mostly from bigger shops, so Leo could land above or below them.</p>
+        </div>
+      </div>
+      <p class="max-w-5xl mx-auto px-4 mt-12 text-sm text-text-secondary">
+        <a href="/preview/ads/" class="font-bold text-primary underline underline-offset-4">See the ads and pages</a>. Averages: SearchLight Digital, early 2026. Credit rules: Google's offer terms.
+      </p>
+    </section>
+  </main>
+</Layout>
