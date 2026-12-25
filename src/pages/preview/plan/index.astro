@@ -13,6 +13,8 @@ interface Step {
   what: string;
   leo?: string[];
   gerell?: string[];
+  /** A phone call to make before anything else in this step. */
+  call?: { heading: string; number: string; hours: string; ask: string[]; after: string };
   look: string[];
   next: { label: string; text: string }[];
 }
@@ -36,13 +38,25 @@ const steps: Step[] = [
   {
     spent: "$0",
     when: "Same week",
-    title: "Open the accounts",
-    what: "Leo owns the accounts, Gerell runs them. We also start the Local Services paperwork now, because Google checks license, insurance and background first and that can take a while.",
-    leo: ["Open Google Ads from the $500 offer on his Business Profile, with his card", "Add Gerell as an admin", "Send in license, insurance and ID for Local Services"],
-    gerell: ["Connect Analytics and turn on call reporting", "Build the water heater ads and leave them paused", "Ask Google Ads support: \"If we run Local Services Ads at the same time as search ads, does Leo still get the $500 credit?\""],
-    look: ["The $500 offer shows under Promotions before the first dollar is spent. If it isn't there, spending won't count toward it.", "A clear answer from Google on whether running both kinds of ads costs Leo the $500 credit"],
+    title: "Call Google, then open the accounts",
+    what: "Leo owns the accounts, Gerell runs them. Local Services paperwork starts as soon as the account is open, because Google checks license, insurance and background first and that can take a while.",
+    call: {
+      heading: "Gerell calls Google first",
+      number: "1-833-272-1444",
+      hours: "Google Local Services, Monday to Friday, 9 AM to 8 PM Eastern",
+      ask: [
+        "If Leo signs up through the $500 offer on your Local Services page, does his Local Services spending count toward the $500?",
+        "Can he use the $500 credit on Local Services Ads, or only on search ads?",
+        "If he runs both kinds of ads, does he still get the credit?",
+      ],
+      after: "Get the rep's name and ask for the answer by email. Leo shouldn't click either $500 offer until we have it. He only gets one.",
+    },
+    leo: ["Once we have Google's answer, open the account from the right $500 offer, with his card", "Add Gerell as an admin", "Send in license, insurance and ID for Local Services"],
+    gerell: ["Connect Analytics and turn on call reporting", "Build the water heater ads and leave them paused"],
+    look: ["The $500 offer shows under Promotions before the first dollar is spent. If it isn't there, spending won't count toward it.", "Clear answers from Google to all three questions"],
     next: [
-      { label: "If running both keeps the $500 credit", text: "start Local Services Ads (step 6) as soon as Google approves Leo." },
+      { label: "If Local Services spending earns the $500 credit", text: "do step 6 before step 3. The same money should bring in more leads there." },
+      { label: "If it doesn't, but running both keeps the $500 credit", text: "start Local Services Ads (step 6) as soon as Google approves Leo." },
       { label: "If running both could lose the $500 credit, or Google isn't sure", text: "wait on Local Services Ads until the $500 is in the account." },
     ],
   },
@@ -147,6 +161,19 @@ const verdicts = [
             <h2 class="text-2xl md:text-3xl font-bold text-text text-balance">{i + 1}. {s.title}</h2>
             <p class="font-semibold text-primary mt-1">{s.when}</p>
             <p class="text-text-secondary text-lg mt-3 max-w-2xl">{s.what}</p>
+
+            {s.call && (
+              <div class="mt-6 bg-primary-dark text-white rounded-xl p-5 md:p-6 max-w-2xl">
+                <h3 class="font-bold text-lg font-body">{s.call.heading}</h3>
+                <a href={`tel:+${s.call.number.replace(/\D/g, "")}`} class="inline-block mt-1 text-3xl font-extrabold text-accent-light underline underline-offset-4 decoration-2 tabular-nums">{s.call.number}</a>
+                <p class="text-sm text-white/85 mt-1.5">{s.call.hours}</p>
+                <p class="font-bold mt-5">Ask</p>
+                <ol class="mt-1.5 space-y-2 list-decimal pl-5">
+                  {s.call.ask.map((q) => <li>{q}</li>)}
+                </ol>
+                <p class="mt-5 text-white/85">{s.call.after}</p>
+              </div>
+            )}
 
             <div class="mt-6 bg-white border-l-4 border-accent px-5 py-5 max-w-2xl">
               <h3 class="font-bold text-text text-lg font-body">What we're looking for</h3>
