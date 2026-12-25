@@ -38,8 +38,6 @@ interface Landing {
   stepsHeading: string;
   steps: { title: string; body: string }[];
   options?: { heading: string; intro: string; items: PriceOption[] };
-  /** An exact excerpt of a review in reviews.json; the build fails if it doesn't match. */
-  quote: { author: string; excerpt: string };
   faq: { q: string; a: string }[];
   closing: string;
 }
@@ -48,6 +46,8 @@ export interface Campaign {
   slug: string;
   /** Posted as `service` with the lead, and reported to GA4. */
   service: string;
+  /** Author of the review to show first on this page (see REVIEW_EXCERPTS). */
+  leadReview?: string;
   en: { ad: Ad; page: Landing };
   es: { ad: Ad; page: Landing };
 }
@@ -87,8 +87,8 @@ export const CAMPAIGNS: Campaign[] = [
       page: {
         title: "Water Heater Replacement in Avalon Park | Bonet Plumbing",
         description: "Same-day water heater replacement in most cases across Avalon Park and East Orlando. Price agreed before we start.",
-        h1: "Water heater out? Get it replaced today.",
-        intro: "Leo replaces tank and tankless water heaters across Avalon Park and East Orlando, the same day in most cases.",
+        h1: "Need a new water heater in Avalon Park?",
+        intro: "Leaking tank or no hot water? Leo replaces tank and tankless units, same-day in most cases.",
         proof: ["Price agreed before any work starts", "Old water heater hauled away", "Leo, the owner, does the work"],
         formHeading: "Get your water heater quote",
         signsHeading: "Time to replace it?",
@@ -112,10 +112,6 @@ export const CAMPAIGNS: Campaign[] = [
             { name: "Longer-warranty tank", detail: "Same footprint, with more years of coverage from the manufacturer.", price: null },
             { name: "Tankless", detail: "Endless hot water, a longer life, and your garage floor back.", price: null },
           ],
-        },
-        quote: {
-          author: "Expedition",
-          excerpt: "He took care of the job efficiently, completed the work in a timely manner, and made sure everything was done right.",
         },
         faq: [
           { q: "Can you really do it the same day?", a: "In most cases, yes, for a straightforward tank swap. Tankless conversions take more planning because of the gas line and venting." },
@@ -156,8 +152,8 @@ export const CAMPAIGNS: Campaign[] = [
       page: {
         title: "Cambio de Calentador de Agua en Avalon Park | Bonet Plumbing",
         description: "Cambio de calentador de agua el mismo día en la mayoría de los casos, en Avalon Park y East Orlando. Precio acordado antes de empezar.",
-        h1: "¿Se dañó el calentador? Se lo cambiamos hoy.",
-        intro: "Leo cambia calentadores de agua con tanque y sin tanque en Avalon Park y East Orlando, el mismo día en la mayoría de los casos.",
+        h1: "¿Necesita un calentador nuevo en Avalon Park?",
+        intro: "¿Gotea o no hay agua caliente? Leo cambia calentadores con tanque y sin tanque, el mismo día en la mayoría de los casos.",
         proof: ["Precio acordado antes de empezar", "Nos llevamos el calentador viejo", "Leo, el dueño, hace el trabajo"],
         formHeading: "Pida el precio de su calentador",
         signsHeading: "¿Ya es hora de cambiarlo?",
@@ -182,10 +178,6 @@ export const CAMPAIGNS: Campaign[] = [
             { name: "Sin tanque", detail: "Agua caliente sin fin, más años de vida y más espacio en su garaje.", price: null },
           ],
         },
-        quote: {
-          author: "Expedition",
-          excerpt: "Realizó el trabajo con eficiencia, lo completó a tiempo y se aseguró de que todo quedara perfecto.",
-        },
         faq: [
           { q: "¿De verdad lo cambian el mismo día?", a: "En la mayoría de los casos, sí, cuando es un cambio sencillo de tanque. Pasar a un sistema sin tanque requiere más planificación por la línea de gas y la ventilación." },
           { q: "¿No se puede reparar el mío?", a: "A veces. Un termostato, una resistencia o una válvula de gas en un equipo más nuevo sí vale la pena repararlos, y Leo se lo dirá. Un tanque que gotea, no." },
@@ -198,12 +190,13 @@ export const CAMPAIGNS: Campaign[] = [
   {
     slug: "drain-cleaning",
     service: "drain-cleaning",
+    leadReview: "Sharon Gryskiewicz",
     en: {
       ad: {
         path: ["drain-cleaning", "east-orlando"],
         searches: ["drain cleaning near me", "clogged drain plumber", "kitchen sink backed up"],
         headlines: [
-          "Clogged Drain? Cleared Today",
+          "Clogged Drain? Call Leo",
           "East Orlando Drain Cleaning",
           "Price Agreed Before We Start",
           "Drain Backing Up?",
@@ -225,8 +218,8 @@ export const CAMPAIGNS: Campaign[] = [
       page: {
         title: "Drain Cleaning in East Orlando | Bonet Plumbing",
         description: "Same-day drain cleaning in Avalon Park and East Orlando. Price agreed before we start.",
-        h1: "Drain backed up? Get it cleared today.",
-        intro: "Kitchen sinks, showers, tubs and main lines across Avalon Park and East Orlando, with same-day service.",
+        h1: "Clogged drain in East Orlando?",
+        intro: "Leo clears kitchen sinks, showers, tubs and main lines, same-day in most cases. Avalon Park too.",
         proof: ["Price agreed before any work starts", "No mess left behind", "Leo, the owner, does the work"],
         formHeading: "Get your drain quote",
         signsHeading: "Sound familiar?",
@@ -242,12 +235,8 @@ export const CAMPAIGNS: Campaign[] = [
           { title: "Agree on the price", body: "You know what it costs before he starts." },
           { title: "Drains flowing again", body: "If something bigger is wrong, he shows you before suggesting anything." },
         ],
-        quote: {
-          author: "Sharon Gryskiewicz",
-          excerpt: "Leo came quickly, fixed the problem and was very professional.",
-        },
         faq: [
-          { q: "Can you come today?", a: "We offer same-day service. Call and Leo will tell you when he can be there." },
+          { q: "Can you come today?", a: "In most cases, yes. Call and Leo will tell you when he can be there." },
           { q: "Should I try a drain cleaner first?", a: "Skip it. Chemical cleaners can damage pipes, and they make the drain dangerous to work on if they don't clear it." },
           { q: "Why does it keep clogging?", a: "Grease, roots or a low spot in the pipe are common causes. A camera inspection shows which one, so you're not paying for the same clog twice." },
         ],
@@ -279,8 +268,8 @@ export const CAMPAIGNS: Campaign[] = [
       page: {
         title: "Destape de Drenajes en East Orlando | Bonet Plumbing",
         description: "Destape de drenajes el mismo día en Avalon Park y East Orlando. Precio acordado antes de empezar.",
-        h1: "¿Drenaje tapado? Se lo destapamos hoy.",
-        intro: "Fregaderos, duchas, bañeras y líneas principales en Avalon Park y East Orlando, con servicio el mismo día.",
+        h1: "¿Drenaje tapado en East Orlando?",
+        intro: "Leo destapa fregaderos, duchas, bañeras y líneas principales, el mismo día en la mayoría de los casos. También en Avalon Park.",
         proof: ["Precio acordado antes de empezar", "Sin dejar desorden", "Leo, el dueño, hace el trabajo"],
         formHeading: "Pida el precio de su destape",
         signsHeading: "¿Le suena conocido?",
@@ -296,12 +285,8 @@ export const CAMPAIGNS: Campaign[] = [
           { title: "Acuerden el precio", body: "Usted sabe cuánto cuesta antes de que empiece." },
           { title: "Los drenajes fluyen otra vez", body: "Si hay un problema mayor, se lo muestra antes de recomendarle nada." },
         ],
-        quote: {
-          author: "Sharon Gryskiewicz",
-          excerpt: "Leo llegó rápidamente, solucionó el problema y fue muy profesional.",
-        },
         faq: [
-          { q: "¿Pueden venir hoy?", a: "Ofrecemos servicio el mismo día. Llame y Leo le dirá a qué hora puede llegar." },
+          { q: "¿Pueden venir hoy?", a: "En la mayoría de los casos, sí. Llame y Leo le dirá a qué hora puede llegar." },
           { q: "¿Pruebo primero con un destapador químico?", a: "Mejor no. Los químicos pueden dañar la tubería y, si no la destapan, hacen peligroso trabajar en ella." },
           { q: "¿Por qué se tapa tanto?", a: "La grasa, las raíces o un hundimiento en la tubería son causas comunes. Una inspección con cámara muestra cuál es, para que no pague dos veces por el mismo tapón." },
         ],
@@ -339,8 +324,8 @@ export const CAMPAIGNS: Campaign[] = [
       page: {
         title: "Whole-Home Repiping in East Orlando | Bonet Plumbing",
         description: "Whole-home repiping in PEX or copper, 1 to 3 days for most homes. Price agreed before we start.",
-        h1: "Another pinhole leak? Fix it for good.",
-        intro: "Leo repipes homes across Avalon Park and East Orlando in PEX or copper, in 1 to 3 days for most homes.",
+        h1: "Another pipe leak in East Orlando?",
+        intro: "Stop patching. Leo repipes whole homes in PEX or copper, in 1 to 3 days for most homes. Avalon Park too.",
         proof: ["Price agreed before any work starts", "Drywall patched behind us", "Leo, the owner, does the work"],
         formHeading: "Get your repipe estimate",
         signsHeading: "Do you need a repipe?",
@@ -356,10 +341,6 @@ export const CAMPAIGNS: Campaign[] = [
           { title: "Agree on the price", body: "You know what it costs before he starts." },
           { title: "Done in 1 to 3 days", body: "Room by room for most homes, with the drywall patched." },
         ],
-        quote: {
-          author: "Expedition",
-          excerpt: "It is refreshing to work with someone who is knowledgeable, dependable, courteous, and takes pride in his work.",
-        },
         faq: [
           { q: "Will I be without water for days?", a: "We work room by room and restore water service as quickly as possible. Leo will walk you through the plan before he starts." },
           { q: "Do I need the whole house done?", a: "Not always. If one run is failing, a partial repipe can be the smart call, and Leo will say so." },
@@ -393,8 +374,8 @@ export const CAMPAIGNS: Campaign[] = [
       page: {
         title: "Cambio de Tuberías en East Orlando | Bonet Plumbing",
         description: "Cambio completo de tuberías en PEX o cobre, de 1 a 3 días en la mayoría de las casas. Precio acordado antes de empezar.",
-        h1: "¿Otra fuga? Resuélvalo de una vez.",
-        intro: "Leo cambia las tuberías de casas en Avalon Park y East Orlando con PEX o cobre, de 1 a 3 días en la mayoría de las casas.",
+        h1: "¿Otra fuga de tubería en East Orlando?",
+        intro: "No la parche más. Leo cambia todas las tuberías con PEX o cobre, de 1 a 3 días en la mayoría de las casas. También en Avalon Park.",
         proof: ["Precio acordado antes de empezar", "Reparamos el drywall al terminar", "Leo, el dueño, hace el trabajo"],
         formHeading: "Pida su presupuesto de tuberías",
         signsHeading: "¿Necesita cambiar las tuberías?",
@@ -410,10 +391,6 @@ export const CAMPAIGNS: Campaign[] = [
           { title: "Acuerden el precio", body: "Usted sabe cuánto cuesta antes de que empiece." },
           { title: "Listo en 1 a 3 días", body: "Cuarto por cuarto en la mayoría de las casas, con el drywall reparado." },
         ],
-        quote: {
-          author: "Expedition",
-          excerpt: "Es un placer trabajar con alguien tan competente, confiable, cortés y que se enorgullece de su trabajo.",
-        },
         faq: [
           { q: "¿Me quedo sin agua varios días?", a: "Trabajamos cuarto por cuarto y restablecemos el agua lo antes posible. Leo le explica el plan antes de empezar." },
           { q: "¿Hay que cambiar toda la casa?", a: "No siempre. Si falla un solo tramo, puede bastar con un cambio parcial, y Leo se lo dirá." },
@@ -422,6 +399,29 @@ export const CAMPAIGNS: Campaign[] = [
         closing: "Deje de parchar la misma tubería.",
       },
     },
+  },
+];
+
+/**
+ * The part of each Google review the landing pages quote, word for word.
+ * reviews.json is refreshed by itself every week, so an excerpt that no longer
+ * matches is left off the page rather than failing the build.
+ */
+export const REVIEW_EXCERPTS: { author: string; en: string; es: string }[] = [
+  {
+    author: "Expedition",
+    en: "He took care of the job efficiently, completed the work in a timely manner, and made sure everything was done right.",
+    es: "Realizó el trabajo con eficiencia, lo completó a tiempo y se aseguró de que todo quedara perfecto.",
+  },
+  {
+    author: "Denell De Jesus",
+    en: "Leo responded promptly, arrived on time, and had my issue fixed in no time. He was professional, knowledgeable, and efficient.",
+    es: "Leo respondió con prontitud, llegó puntual y solucionó mi problema enseguida. Fue profesional, experto y eficiente.",
+  },
+  {
+    author: "Sharon Gryskiewicz",
+    en: "We had a blockage in our drain and all our bathroom plumbing was at a stand still. Leo came quickly, fixed the problem and was very professional.",
+    es: "Teníamos una obstrucción en el desagüe y la plomería del baño estaba paralizada. Leo llegó rápidamente, solucionó el problema y fue muy profesional.",
   },
 ];
 
@@ -446,7 +446,7 @@ export function getCampaign(slug: string): Campaign {
 
 /** Labels on the landing pages that aren't specific to one campaign. */
 export const LP_STRINGS: Record<Locale, {
-  preview: string; previewSent: string; leoPrice: string; faq: string; call: string; or: string;
+  preview: string; previewSent: string; leoPrice: string; faq: string; call: string; reviews: string;
 }> = {
   en: {
     preview: "Preview only. The form doesn't send.",
@@ -454,7 +454,7 @@ export const LP_STRINGS: Record<Locale, {
     leoPrice: "Leo sets the price",
     faq: "Common questions",
     call: "Call",
-    or: "Rather not call?",
+    reviews: "What customers say",
   },
   es: {
     preview: "Vista previa. El formulario no envía nada.",
@@ -462,6 +462,6 @@ export const LP_STRINGS: Record<Locale, {
     leoPrice: "Leo pone el precio",
     faq: "Preguntas frecuentes",
     call: "Llame al",
-    or: "¿Prefiere no llamar?",
+    reviews: "Lo que dicen los clientes",
   },
 };
