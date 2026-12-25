@@ -71,7 +71,7 @@ export const CAMPAIGNS: Campaign[] = [
         searches: ["water heater replacement near me", "water heater leaking", "4 point inspection water heater"],
         headlines: [
           "Water heater out? Call Leo",
-          "Often replaced the same day",
+          "Same-day water heater swap",
           "Price agreed before we start",
           "Water heater replacement",
           "Water heater leaking?",
@@ -90,13 +90,13 @@ export const CAMPAIGNS: Campaign[] = [
           "New tank or tankless, with the price agreed before any work starts. Free estimates.",
           "You talk to Leo, the owner, and he does the work. Licensed, insured, 5.0 on Google.",
           "Text a photo of your water heater for a quick quote. Old unit hauled away.",
-          "Leaking tank or no hot water? Often replaced the same day in Avalon Park.",
+          "Leaking tank or no hot water? Same-day tank replacement in Avalon Park.",
         ],
       },
       page: {
         title: "Water Heater Replacement in Avalon Park | Bonet Plumbing",
-        description: "Same-day water heater replacement in most cases across Avalon Park and East Orlando. Price agreed before we start.",
-        h1: "No hot water in Avalon Park? Leo can often fix that today.",
+        description: "Same-day water heater replacement in Avalon Park and East Orlando. Price agreed before we start.",
+        h1: "No hot water in Avalon Park? Leo replaces your tank the same day.",
         intro: "New tank or tankless, and you agree on the price before he starts. East Orlando too.",
         proof: ["Price agreed before any work starts", "Old water heater hauled away", "Leo, the owner, does the work"],
         formHeading: "Get your water heater quote",
@@ -123,7 +123,7 @@ export const CAMPAIGNS: Campaign[] = [
           ],
         },
         faq: [
-          { q: "Can you really do it the same day?", a: "In most cases, yes, for a straightforward tank swap. Tankless conversions take more planning because of the gas line and venting." },
+          { q: "Can you really do it the same day?", a: "Yes, for a standard tank swap. Call and Leo will give you a time. Tankless conversions take more planning because of the gas line and venting." },
           { q: "Can mine be repaired instead?", a: "Sometimes. A bad thermostat, heating element or gas valve on a newer unit is worth fixing, and Leo will tell you if it is. A leaking tank isn't." },
           { q: "Is tankless worth it?", a: "For a lot of families it is: endless hot water, lower energy bills and a 15 to 20 year life. It often needs a bigger gas line and new venting, so get both prices and compare." },
         ],
@@ -136,7 +136,7 @@ export const CAMPAIGNS: Campaign[] = [
         searches: ["cambiar calentador de agua", "calentador de agua roto", "instalar calentador de agua"],
         headlines: [
           "¿Se dañó el calentador?",
-          "Muchas veces, el mismo día",
+          "Cambio el mismo día",
           "Precio acordado de antemano",
           "Cambio de calentador de agua",
           "¿Su calentador gotea?",
@@ -155,13 +155,13 @@ export const CAMPAIGNS: Campaign[] = [
           "Con tanque o sin tanque, y el precio acordado antes de empezar. Presupuestos gratis.",
           "Habla con Leo, el dueño, y él hace el trabajo. Con licencia, seguro y 5.0 en Google.",
           "Mande una foto de su calentador y reciba su precio más rápido.",
-          "¿Gotea o no hay agua caliente? Muchas veces lo cambiamos el mismo día.",
+          "¿Gotea o no hay agua caliente? Cambiamos su tanque el mismo día.",
         ],
       },
       page: {
         title: "Cambio de Calentador de Agua en Avalon Park | Bonet Plumbing",
-        description: "Cambio de calentador de agua el mismo día en la mayoría de los casos, en Avalon Park y East Orlando. Precio acordado antes de empezar.",
-        h1: "¿Sin agua caliente en Avalon Park? Leo suele resolverlo el mismo día.",
+        description: "Cambio de calentador de agua el mismo día en Avalon Park y East Orlando. Precio acordado antes de empezar.",
+        h1: "¿Sin agua caliente en Avalon Park? Leo le cambia el tanque el mismo día.",
         intro: "Calentador nuevo, con tanque o sin tanque, y usted acuerda el precio antes de empezar. También en East Orlando.",
         proof: ["Precio acordado antes de empezar", "Nos llevamos el calentador viejo", "Leo, el dueño, hace el trabajo"],
         formHeading: "Pida el precio de su calentador",
@@ -188,7 +188,7 @@ export const CAMPAIGNS: Campaign[] = [
           ],
         },
         faq: [
-          { q: "¿De verdad lo cambian el mismo día?", a: "En la mayoría de los casos, sí, cuando es un cambio sencillo de tanque. Pasar a un sistema sin tanque requiere más planificación por la línea de gas y la ventilación." },
+          { q: "¿De verdad lo cambian el mismo día?", a: "Sí, cuando es un cambio normal de tanque. Llame y Leo le dirá a qué hora puede llegar. Pasar a un sistema sin tanque requiere más planificación por la línea de gas y la ventilación." },
           { q: "¿No se puede reparar el mío?", a: "A veces. Un termostato, una resistencia o una válvula de gas en un equipo más nuevo sí vale la pena repararlos, y Leo se lo dirá. Un tanque que gotea, no." },
           { q: "¿Vale la pena uno sin tanque?", a: "Para muchas familias, sí: agua caliente sin fin, menos gasto de energía y de 15 a 20 años de vida. Muchas veces necesita una línea de gas más grande y ventilación nueva, así que pida los dos precios y compare." },
         ],
@@ -206,7 +206,7 @@ export const CAMPAIGNS: Campaign[] = [
         searches: ["drain cleaning near me", "clogged drain plumber", "kitchen sink backed up"],
         headlines: [
           "Drain backed up? Call Leo",
-          "Often cleared the same day",
+          "Same-day drain cleaning",
           "Price agreed before we start",
           "Drain cleaning East Orlando",
           "Slow sink or shower?",
@@ -226,7 +226,7 @@ export const CAMPAIGNS: Campaign[] = [
       page: {
         title: "Drain Cleaning in East Orlando | Bonet Plumbing",
         description: "Same-day drain cleaning in Avalon Park and East Orlando. Price agreed before we start.",
-        h1: "Drain backed up in East Orlando? Leo can often clear it today.",
+        h1: "Drain backed up in East Orlando? Leo clears it the same day.",
         intro: "Sinks, showers, tubs and main lines, and you agree on the price before he starts. Avalon Park too.",
         proof: ["Price agreed before any work starts", "No mess left behind", "Leo, the owner, does the work"],
         formHeading: "Get your drain quote",
@@ -244,7 +244,7 @@ export const CAMPAIGNS: Campaign[] = [
           { title: "Drains flowing again", body: "If something bigger is wrong, he shows you before suggesting anything." },
         ],
         faq: [
-          { q: "Can you come today?", a: "In most cases, yes. Call and Leo will tell you when he can be there." },
+          { q: "Can you come today?", a: "Yes. Call and Leo will tell you when he can be there." },
           { q: "Should I try a drain cleaner first?", a: "Skip it. Chemical cleaners can damage pipes, and they make the drain dangerous to work on if they don't clear it." },
           { q: "Why does it keep clogging?", a: "Grease, roots or a low spot in the pipe are common causes. A camera inspection shows which one, so you're not paying for the same clog twice." },
         ],
@@ -257,7 +257,7 @@ export const CAMPAIGNS: Campaign[] = [
         searches: ["destapar drenaje cerca de mí", "plomero drenaje tapado", "fregadero tapado"],
         headlines: [
           "¿Drenaje tapado? Llame a Leo",
-          "Muchas veces, el mismo día",
+          "Destape el mismo día",
           "Precio acordado de antemano",
           "Destape de drenajes",
           "5.0 estrellas en Google",
@@ -276,7 +276,7 @@ export const CAMPAIGNS: Campaign[] = [
       page: {
         title: "Destape de Drenajes en East Orlando | Bonet Plumbing",
         description: "Destape de drenajes el mismo día en Avalon Park y East Orlando. Precio acordado antes de empezar.",
-        h1: "¿Drenaje tapado en East Orlando? Leo suele destaparlo el mismo día.",
+        h1: "¿Drenaje tapado en East Orlando? Leo lo destapa el mismo día.",
         intro: "Fregaderos, duchas, bañeras y líneas principales, y usted acuerda el precio antes de empezar. También en Avalon Park.",
         proof: ["Precio acordado antes de empezar", "Sin dejar desorden", "Leo, el dueño, hace el trabajo"],
         formHeading: "Pida el precio de su destape",
@@ -294,7 +294,7 @@ export const CAMPAIGNS: Campaign[] = [
           { title: "Los drenajes fluyen otra vez", body: "Si hay un problema mayor, se lo muestra antes de recomendarle nada." },
         ],
         faq: [
-          { q: "¿Pueden venir hoy?", a: "En la mayoría de los casos, sí. Llame y Leo le dirá a qué hora puede llegar." },
+          { q: "¿Pueden venir hoy?", a: "Sí. Llame y Leo le dirá a qué hora puede llegar." },
           { q: "¿Pruebo primero con un destapador químico?", a: "Mejor no. Los químicos pueden dañar la tubería y, si no la destapan, hacen peligroso trabajar en ella." },
           { q: "¿Por qué se tapa tanto?", a: "La grasa, las raíces o un hundimiento en la tubería son causas comunes. Una inspección con cámara muestra cuál es, para que no pague dos veces por el mismo tapón." },
         ],
