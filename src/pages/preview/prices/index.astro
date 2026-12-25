@@ -16,20 +16,20 @@ const costs = [["price", "Price"], ["unit", "The heater, with tax"], ["parts", "
 // Heater: Home Depot prices plus 6.5% tax (12-year 50 gallon and tankless are
 // estimates). Permit is Orange County's $39. Other parts, gas and Leo's time
 // ($75 an hour, 4 hours for a tank and 8 for tankless) are estimates.
-// Each price is raised for everyone so a financed job (3.9% fee) still nets the
-// original $1,595, $1,895 or $3,995.
+// Raised for everyone from $1,595, $1,895 and $3,995 to help cover the 3.9%
+// financing fee. The tanks stop just under Brodway, so Leo pays a little of it.
 const start = [
-  { price: "1660", unit: "615", parts: "175", other: "50", time: "300", ads: "200", warranty: "6" },
-  { price: "1975", unit: "850", parts: "175", other: "50", time: "300", ads: "200", warranty: "12" },
+  { price: "1645", unit: "615", parts: "175", other: "50", time: "300", ads: "200", warranty: "6" },
+  { price: "1945", unit: "850", parts: "175", other: "50", time: "300", ads: "200", warranty: "12" },
   { price: "4160", unit: "1500", parts: "450", other: "100", time: "600", ads: "200", warranty: "15" },
 ];
 const why = [
-  "A 6-year tank. $11 over Brodway's $1,649 for the same kind of heater, permit included.",
-  "A 12-year tank. $26 over Brodway's $1,949, and it leaves you more than the basic one.",
+  "A 6-year tank. Just under Brodway's $1,649 for the same kind of heater, permit included.",
+  "A 12-year tank. Just under Brodway's $1,949, and it leaves you more than the basic one.",
   "For homes that already have gas. This is a starting price, so look at the job first.",
 ];
 
-const raised = [["$65", "$1,595"], ["$80", "$1,895"], ["$165", "$3,995"]];
+const raised = [["$50", "$1,595", "most of"], ["$50", "$1,895", "most of"], ["$165", "$3,995", "all of"]];
 
 const market = [
   ["Brodway Plumbing, Orlando", "6-year tank", "$1,649", "https://brodwayplumbing.com/water-heater-installation-orlando/"],
@@ -45,7 +45,7 @@ const market = [
 const reasons = [
   { head: "Your competition already posts theirs", body: "Brodway puts its water heater prices right on its website. People see that number before they call you. If you say \"it depends,\" they already have somebody else's price in their head." },
   { head: "They haggle when it sounds made up", body: "A price you come up with in their garage sounds like an opening offer. The same price on a sheet, next to two others, sounds like the price." },
-  { head: "Every $100 off comes out of your pocket", body: "The heater, the permit and the ad cost the same no matter what. On a $1,660 job there's about $320 left after all that and your time. Knock off $100 and you gave away almost a third of it." },
+  { head: "Every $100 off comes out of your pocket", body: "The heater, the permit and the ad cost the same no matter what. On a $1,645 job there's about $305 left after all that and your time. Knock off $100 and you gave away a third of it." },
   { head: "It's what people want", body: "In a survey of 1,040 homeowners, 77% said hidden costs frustrate them, and 93% said an instant estimate affects who they hire." },
   { head: "You can quote from the truck", body: "They text a photo, you text back three prices. Whoever answers first with a real number has a big head start." },
 ];
@@ -57,9 +57,9 @@ const doubts = [
 // Wisetack's posted fee, on whatever the customer finances.
 const FEE = 0.039;
 const financing = [
-  { head: "They get a monthly payment", body: "Say a customer gets 18% over 24 months. The $1,660 tank is about $83 a month. The rate and terms depend on their credit, and rates run from 0% to 35.9%." },
+  { head: "They get a monthly payment", body: "Say a customer gets 18% over 24 months. The $1,645 tank is about $82 a month. The rate and terms depend on their credit, and rates run from 0% to 35.9%." },
   { head: "You get paid in full", body: "The lender pays you 1 to 3 business days after the job is done and the customer confirms it. The customer owes the lender, not you." },
-  { head: "The price already covers the fee", body: "It's 3.9%, only on jobs that get financed, with no sign-up or monthly fee. So we raised the prices: $65 on the standard tank, $80 on the 12-year and $165 on tankless. If they pay all at once, you keep that. Skip the long 0% offers, because the fee can go up to 9.9%." },
+  { head: "The price covers most of the fee", body: "It's 3.9%, only on jobs that get financed, with no sign-up or monthly fee. So we raised the tanks $50 each, which keeps you just under Brodway, and tankless $165. On a financed job you pay about $14 of the fee on the standard and $26 on the 12-year. If they pay all at once, you keep the extra. Skip the long 0% offers, because the fee can go up to 9.9%." },
   { head: "You'll need three things", body: "A federal EIN, the owner's information and a business bank account. They don't run your personal credit. Approval can take about a week, so apply before the ads start." },
 ];
 const addons = [
@@ -109,12 +109,12 @@ const button = "inline-flex items-center justify-center border border-border bg-
           </ol>
 
           <div class="mt-10 bg-primary-dark text-white rounded-xl p-5 md:p-8">
-            <h3 class="text-xl font-bold">Where $1,660 goes</h3>
-            <div class="mt-4 flex h-12 rounded-lg overflow-hidden" role="img" aria-label="Heater, parts, permit and gas $840. Ads $200. Leo's time $300. Financing fee $65. Left over $255.">
-              <div class="bg-white/25" style="flex:840"></div><div class="bg-white/50 border-l-2 border-primary-dark" style="flex:200"></div><div class="bg-white border-l-2 border-primary-dark" style="flex:300"></div><div class="bg-accent-light border-l-2 border-primary-dark" style="flex:65"></div><div class="bg-accent border-l-2 border-primary-dark" style="flex:255"></div>
+            <h3 class="text-xl font-bold">Where $1,645 goes</h3>
+            <div class="mt-4 flex h-12 rounded-lg overflow-hidden" role="img" aria-label="Heater, parts, permit and gas $840. Ads $200. Leo's time $300. Financing fee $64. Left over $241.">
+              <div class="bg-white/25" style="flex:840"></div><div class="bg-white/50 border-l-2 border-primary-dark" style="flex:200"></div><div class="bg-white border-l-2 border-primary-dark" style="flex:300"></div><div class="bg-accent-light border-l-2 border-primary-dark" style="flex:64"></div><div class="bg-accent border-l-2 border-primary-dark" style="flex:241"></div>
             </div>
             <dl class="mt-4 grid grid-cols-2 md:grid-cols-5 gap-4">
-              {[["bg-white/25", "Heater, parts, permit, gas", "$840"], ["bg-white/50", "Ads to book the job", "$200"], ["bg-white", "Your time, 4 hours", "$300"], ["bg-accent-light", "Financing fee, or yours if they pay at once", "$65"], ["bg-accent", "Truck, insurance, profit", "$255"]].map(([c, n, v]) => (
+              {[["bg-white/25", "Heater, parts, permit, gas", "$840"], ["bg-white/50", "Ads to book the job", "$200"], ["bg-white", "Your time, 4 hours", "$300"], ["bg-accent-light", "Financing fee, or yours if they pay at once", "$64"], ["bg-accent", "Truck, insurance, profit", "$241"]].map(([c, n, v]) => (
                 <div><dt class="text-sm text-white/85 flex items-start gap-2"><span class={`w-3.5 h-3.5 mt-0.5 rounded-sm shrink-0 ${c}`} aria-hidden="true"></span>{n}</dt><dd class="text-2xl font-extrabold tabular-nums mt-1">{v}</dd></div>
               ))}
             </dl>
@@ -150,7 +150,7 @@ const button = "inline-flex items-center justify-center border border-border bg-
             <fieldset class="bg-white border border-border rounded-xl p-5 min-w-0" data-option={i}>
               <legend class="sr-only">{o.name}</legend>
               <h3 class="text-xl font-bold text-text" aria-hidden="true">{o.name}</h3>
-              <p class="text-sm text-text-secondary mt-1 mb-4 md:min-h-[8rem]">{why[i]} <span class="block mt-1.5 font-bold text-text">Raised {raised[i][0]}, from {raised[i][1]}, to cover financing.</span></p>
+              <p class="text-sm text-text-secondary mt-1 mb-4 md:min-h-[8rem]">{why[i]} <span class="block mt-1.5 font-bold text-text">Raised {raised[i][0]}, from {raised[i][1]}, to cover {raised[i][2]} the financing fee.</span></p>
               <div class="space-y-3">
                 {costs.map(([k, n]) => (
                   <div class="grid grid-cols-[1fr_7rem] items-center gap-3">
@@ -196,7 +196,7 @@ const button = "inline-flex items-center justify-center border border-border bg-
           <p class="mt-8 text-text text-lg max-w-2xl"><span class="font-bold">What to say:</span> "You can pay all at once or monthly. Want me to text you the link? Checking your options doesn't affect your credit score."</p>
           <ul class="mt-4 list-disc pl-5 space-y-1.5 text-text-secondary max-w-2xl">
             <li>Say it to everybody, right after you show the three prices. Don't guess who needs it.</li>
-            <li>Same price either way. The fee is already in it, so don't add it again for people who finance.</li>
+            <li>Same price either way. Most of the fee is already in it, so don't add it again for people who finance.</li>
             <li>Let the lender's link show the monthly payment. If an ad gives one, the law makes it list the rate and full terms too.</li>
             <li>Not everybody gets approved. The standard tank is still there for them.</li>
           </ul>
@@ -298,7 +298,7 @@ const button = "inline-flex items-center justify-center border border-border bg-
 <script define:vars={{ FEE }}>window.financingFee = FEE;</script>
 <script>
   const FEE = (window as unknown as { financingFee: number }).financingFee;
-  const KEY = "bonet-water-heater-prices-3";
+  const KEY = "bonet-water-heater-prices-4";
   const KEYS = ["price", "unit", "parts", "other", "time", "ads", "warranty"];
   const $ = (id: string) => document.getElementById(id) as HTMLElement;
   const money = (n: number) => `${n < 0 ? "-" : ""}$${Math.abs(Math.round(n)).toLocaleString("en-US")}`;
