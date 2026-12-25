@@ -1,0 +1,309 @@
+---
+// Unlisted lead log for the ad test (see /preview/plan/). Same setup as the
+// other /preview/ pages: noindexed, no analytics, not in the sitemap.
+// Entries stay in this browser (localStorage) and are never sent anywhere, so
+// no customer details touch the public site. "Send a copy" and "Load a copy"
+// move them between phones; loading merges by lead id, newest edit wins.
+import Layout from "../../../layouts/Layout.astro";
+import { FIELD_CLASS as field } from "../../../lib/quote-form";
+
+const sources = [
+  ["search", "Google search ad"], ["lsa", "Local Services ad"], ["profile", "Google Business Profile"],
+  ["website", "Website, not from an ad"], ["referral", "Referral or repeat customer"], ["unsure", "Not sure"],
+];
+const needs = ["Water heater", "Tankless", "Drain", "Repipe", "Leak or repair", "Other"];
+const answered = ["Right away", "Called back within an hour", "Called back later", "Never reached them"];
+const reasons = ["Price", "Timing", "Picked someone else", "Just looking", "Outside our area", "Not a job we do", "Never reached them"];
+const label = "block text-sm font-semibold text-text mb-1.5";
+const button = "inline-flex items-center justify-center border border-border bg-white hover:border-primary/50 text-text font-bold px-4 py-3 rounded-lg cursor-pointer transition-colors";
+---
+
+<Layout title="Lead log | Bonet Plumbing" description="Lead log for the Bonet Plumbing ad test." noindex={true} tracked={false} alternateLinks={false} hideCtaBar={true}>
+  <main id="main" class="bg-background min-h-screen">
+    <header class="bg-primary-dark text-white">
+      <div class="max-w-5xl mx-auto px-4 py-8 md:py-12">
+        <h1 class="text-4xl md:text-5xl font-extrabold">Lead log</h1>
+        <p class="text-white/85 text-lg mt-3 max-w-2xl">Add every call, text and quote request, even the ones that go nowhere. It takes about 20 seconds and tells us which ads are worth paying for.</p>
+      </div>
+    </header>
+
+    <div class="max-w-5xl mx-auto px-4 py-8 md:py-12 lg:grid lg:grid-cols-[22rem_minmax(0,1fr)] lg:gap-12 lg:items-start">
+      <form id="lead-form" class="bg-white border border-border rounded-xl p-5" autocomplete="off">
+        <h2 id="form-title" class="text-2xl font-bold text-text mb-4">Add a lead</h2>
+        <input type="hidden" name="id" />
+        <div class="space-y-4">
+          <div class="grid grid-cols-2 gap-3">
+            <div><label class={label} for="f-date">Date</label><input class={field} id="f-date" name="date" type="date" required /></div>
+            <div><label class={label} for="f-need">Needed</label><select class={field} id="f-need" name="need">{needs.map((n) => <option>{n}</option>)}</select></div>
+          </div>
+          <div>
+            <label class={label} for="f-source">Where it came from</label>
+            <select class={field} id="f-source" name="source" required aria-describedby="source-hint">
+              <option value="" disabled selected>Pick one</option>
+              {sources.map(([v, n]) => <option value={v}>{n}</option>)}
+            </select>
+            <p id="source-hint" class="text-xs text-text-secondary mt-1.5">If they don't say, pick Not sure. Gerell can match it in Google by date and time.</p>
+          </div>
+          <div><label class={label} for="f-answered">Did we answer?</label><select class={field} id="f-answered" name="answered">{answered.map((n) => <option>{n}</option>)}</select></div>
+          <div><label class={label} for="f-quoted">Price quoted</label><input class={field} id="f-quoted" name="quoted" type="number" inputmode="decimal" min="0" step="any" placeholder="$" /></div>
+          <fieldset>
+            <legend class={label}>What happened</legend>
+            <div class="grid grid-cols-3 gap-2">
+              {[["waiting", "Waiting"], ["booked", "Booked"], ["lost", "Lost"]].map(([v, n], i) => (
+                <label class="cursor-pointer">
+                  <input type="radio" name="outcome" value={v} checked={i === 0} class="peer sr-only" />
+                  <span class="block text-center font-bold border border-border rounded-lg py-3 peer-checked:bg-primary peer-checked:text-white peer-checked:border-primary peer-focus-visible:ring-2 peer-focus-visible:ring-accent">{n}</span>
+                </label>
+              ))}
+            </div>
+          </fieldset>
+          <div id="booked-fields" hidden class="grid grid-cols-2 gap-3">
+            <div><label class={label} for="f-paid">Got paid</label><input class={field} id="f-paid" name="paid" type="number" inputmode="decimal" min="0" step="any" placeholder="$" /></div>
+            <div><label class={label} for="f-kept">Kept</label><input class={field} id="f-kept" name="kept" type="number" inputmode="decimal" step="any" placeholder="$" /></div>
+            <p class="col-span-2 text-xs text-text-secondary">Kept is what's left after the unit, parts, permit and gas. Don't subtract the ads. You can fill these in after the job.</p>
+          </div>
+          <div id="lost-fields" hidden><label class={label} for="f-why">Why</label><select class={field} id="f-why" name="why"><option value="">Pick one</option>{reasons.map((n) => <option>{n}</option>)}</select></div>
+          <div><label class={label} for="f-note">Note</label><input class={field} id="f-note" name="note" maxlength="140" placeholder="First name, street, anything useful" /></div>
+          <button type="submit" id="save" class="w-full bg-primary hover:bg-primary-light text-white font-bold text-lg py-4 rounded-lg cursor-pointer transition-colors">Save lead</button>
+          <button type="button" id="cancel" hidden class={`${button} w-full`}>Cancel</button>
+          <p id="status" role="status" class="text-sm font-semibold text-primary min-h-5"></p>
+        </div>
+      </form>
+
+      <div class="mt-10 lg:mt-0 min-w-0">
+        <h2 class="text-2xl font-bold text-text">Are the ads paying?</h2>
+        <p class="text-text-secondary mt-1">Type in what each one has spent so far, from Google Ads.</p>
+        <div class="mt-4 grid sm:grid-cols-2 gap-4" id="ads">
+          {[["search", "Google search ads"], ["lsa", "Local Services Ads"]].map(([k, n]) => (
+            <section class="bg-white border border-border rounded-xl p-5" data-ad={k}>
+              <h3 class="font-bold text-text text-lg font-body">{n}</h3>
+              <label class={`${label} mt-3`} for={`spend-${k}`}>Spent so far</label>
+              <input class={field} id={`spend-${k}`} type="number" inputmode="decimal" min="0" step="any" placeholder="$" />
+              <dl class="mt-4 space-y-1.5 text-text tabular-nums">
+                {[["leads", "Leads"], ["booked", "Booked"], ["cost", "Ad cost per booked job"], ["kept", "Kept per job, before ads"]].map(([d, x]) => (
+                  <div class="flex justify-between gap-3"><dt class="text-text-secondary">{x}</dt><dd class="font-bold" data-stat={d}>0</dd></div>
+                ))}
+              </dl>
+              <p class="mt-4 pt-4 border-t border-border font-bold text-primary-dark" data-verdict></p>
+            </section>
+          ))}
+        </div>
+
+        <h2 class="text-2xl font-bold text-text mt-12">Leads <span id="count" class="text-text-secondary font-body text-lg"></span></h2>
+        <ul id="list" class="mt-3 divide-y divide-border border-y border-border"></ul>
+
+        <h2 class="text-2xl font-bold text-text mt-12">Keep a copy</h2>
+        <p class="text-text-secondary mt-1 max-w-xl">This log is saved on this phone, in this browser. It doesn't update on anyone else's, and clearing the browser erases it. An iPhone can also erase it if you don't open this page for a week. Send a copy every Friday.</p>
+        <div class="flex flex-wrap gap-3 mt-4">
+          <button type="button" id="send" class={button}>Send a copy</button>
+          <button type="button" id="load" class={button}>Load a copy</button>
+          <button type="button" id="csv" class={button}>Download spreadsheet</button>
+          <input type="file" id="file" accept=".txt,.json,text/plain,application/json" class="hidden" tabindex="-1" aria-hidden="true" />
+        </div>
+        <p id="copy-status" role="status" class="text-sm font-semibold text-primary mt-3 min-h-5"></p>
+      </div>
+    </div>
+  </main>
+</Layout>
+
+<script>
+  type Outcome = "waiting" | "booked" | "lost";
+  interface Lead {
+    id: string; date: string; source: string; need: string; answered: string; outcome: Outcome;
+    quoted: number | null; paid: number | null; kept: number | null; why: string; note: string; updated: number;
+  }
+  interface Log { leads: Lead[]; spend: Record<string, number | null>; gone: Record<string, number> }
+
+  const KEY = "bonet-lead-log";
+  const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
+  const form = $<HTMLFormElement>("lead-form");
+  const money = (n: number) => `$${Math.round(n).toLocaleString("en-US")}`;
+  const num = (v: unknown) => (v === "" || v === null || v === undefined || !Number.isFinite(Number(v)) ? null : Number(v));
+  const str = (v: unknown) => (typeof v === "string" ? v.slice(0, 200) : "");
+  const today = () => { const d = new Date(); return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10); };
+  const sourceName = (v: string) => [...form.source.options].find((o: HTMLOptionElement) => o.value === v)?.text ?? "Not sure";
+
+  /** Reads anything saved or loaded into a clean log, dropping what doesn't fit. */
+  function clean(raw: any): Log {
+    const leads = (Array.isArray(raw?.leads) ? raw.leads : []).filter((x: any) => x && typeof x.id === "string").map((x: any): Lead => ({
+      id: str(x.id), date: str(x.date), source: str(x.source), need: str(x.need), answered: str(x.answered),
+      outcome: ["booked", "lost"].includes(x.outcome) ? x.outcome : "waiting",
+      quoted: num(x.quoted), paid: num(x.paid), kept: num(x.kept), why: str(x.why), note: str(x.note), updated: num(x.updated) ?? 0,
+    }));
+    const gone: Record<string, number> = {};
+    for (const [k, v] of Object.entries(raw?.gone ?? {})) gone[k] = num(v) ?? 0;
+    return { leads, spend: { search: num(raw?.spend?.search), lsa: num(raw?.spend?.lsa) }, gone };
+  }
+  let log: Log = clean(null);
+  try { log = clean(JSON.parse(localStorage.getItem(KEY) ?? "null")); } catch {}
+  function save(): boolean {
+    try { localStorage.setItem(KEY, JSON.stringify(log)); return true; } catch { return false; }
+  }
+
+  function verdict(booked: Lead[], spend: number | null): string {
+    if (!spend) return "Add what's been spent to see a result.";
+    if (!booked.length) return "No booked jobs yet.";
+    const kept = booked.filter((l) => l.kept !== null);
+    if (!kept.length) return "Fill in what Leo kept on a booked job to see a result.";
+    const cost = spend / booked.length;
+    const avg = kept.reduce((a, l) => a + l.kept!, 0) / kept.length;
+    if (booked.length < 3) return `Too early to decide. So far each job ${cost > avg ? "costs more in ads than it leaves" : "leaves more than the ads cost"}.`;
+    return cost > avg ? "Losing money. Turn it off." : cost > avg / 2 ? "Working, but barely. Hold the budget." : "Paying off. Put more in.";
+  }
+
+  function render() {
+    for (const box of document.querySelectorAll<HTMLElement>("[data-ad]")) {
+      const k = box.dataset.ad!;
+      const mine = log.leads.filter((l) => l.source === k);
+      const booked = mine.filter((l) => l.outcome === "booked");
+      const kept = booked.filter((l) => l.kept !== null);
+      const spend = log.spend[k];
+      const set = (s: string, v: string) => (box.querySelector(`[data-stat="${s}"]`)!.textContent = v);
+      set("leads", String(mine.length));
+      set("booked", String(booked.length));
+      set("cost", spend && booked.length ? money(spend / booked.length) : "–");
+      set("kept", kept.length ? money(kept.reduce((a, l) => a + l.kept!, 0) / kept.length) : "–");
+      box.querySelector("[data-verdict]")!.textContent = verdict(booked, spend);
+      const input = $<HTMLInputElement>(`spend-${k}`);
+      if (document.activeElement !== input) input.value = spend === null ? "" : String(spend);
+    }
+    $("count").textContent = log.leads.length ? `(${log.leads.length})` : "";
+    const list = $("list");
+    list.replaceChildren();
+    if (!log.leads.length) {
+      const li = document.createElement("li");
+      li.className = "py-5 text-text-secondary";
+      li.textContent = "No leads yet. The first one you save shows up here.";
+      list.append(li);
+    }
+    const rows = [...log.leads].sort((a, b) => b.date.localeCompare(a.date) || b.updated - a.updated);
+    for (const l of rows) {
+      const li = document.createElement("li");
+      li.className = "py-4 flex items-start justify-between gap-4";
+      const text = document.createElement("div");
+      text.className = "min-w-0";
+      const top = document.createElement("p");
+      top.className = "font-bold text-text";
+      const amount = l.outcome === "booked" && l.paid !== null ? `, ${money(l.paid)} paid` : l.quoted !== null ? `, ${money(l.quoted)} quoted` : "";
+      top.textContent = `${l.need}${amount}`;
+      const sub = document.createElement("p");
+      sub.className = "text-sm text-text-secondary break-words";
+      const day = l.date ? new Date(`${l.date}T12:00:00`).toLocaleDateString("en-US", { month: "short", day: "numeric" }) : "";
+      sub.textContent = [day, sourceName(l.source), l.note].filter(Boolean).join(" · ");
+      const state = document.createElement("p");
+      state.className = `text-sm font-bold mt-0.5 ${l.outcome === "booked" ? "text-primary" : l.outcome === "lost" ? "text-red-700" : "text-accent-dark"}`;
+      state.textContent = l.outcome === "booked" ? (l.kept === null ? "Booked. Add what Leo kept" : `Booked. Kept ${money(l.kept)}`) : l.outcome === "lost" ? `Lost${l.why ? `: ${l.why.toLowerCase()}` : ""}` : "Waiting";
+      text.append(top, sub, state);
+      const acts = document.createElement("div");
+      acts.className = "flex gap-1 shrink-0";
+      const mk = (t: string, on: (b: HTMLButtonElement) => void) => {
+        const b = document.createElement("button");
+        b.type = "button"; b.textContent = t;
+        b.className = "text-sm font-bold text-primary px-3 py-2.5 rounded-lg hover:bg-primary/10 cursor-pointer";
+        b.setAttribute("aria-label", `${t} ${l.need} lead from ${day}`);
+        b.onclick = () => on(b);
+        return b;
+      };
+      acts.append(mk("Edit", () => edit(l)), mk("Delete", (b) => {
+        if (b.dataset.sure) {
+          log.leads = log.leads.filter((x) => x.id !== l.id);
+          log.gone[l.id] = Date.now();
+          if (form.elements.namedItem("id") && (form.elements.namedItem("id") as HTMLInputElement).value === l.id) reset();
+          save(); render();
+        } else {
+          b.dataset.sure = "1"; b.textContent = "Tap to confirm"; b.classList.add("text-red-700");
+          setTimeout(() => { if (b.isConnected) { delete b.dataset.sure; b.textContent = "Delete"; b.classList.remove("text-red-700"); } }, 4000);
+        }
+      }));
+      li.append(text, acts);
+      list.append(li);
+    }
+  }
+
+  const get = (n: string) => String(new FormData(form).get(n) ?? "");
+  const el = (n: string) => form.elements.namedItem(n) as HTMLInputElement;
+  function show() {
+    const o = get("outcome");
+    $("booked-fields").hidden = o !== "booked";
+    $("lost-fields").hidden = o !== "lost";
+  }
+  function reset() {
+    form.reset(); el("id").value = ""; el("date").value = today();
+    $("form-title").textContent = "Add a lead"; $("save").textContent = "Save lead"; $("cancel").hidden = true;
+    show();
+  }
+  function edit(l: Lead) {
+    reset();
+    for (const k of ["id", "date", "source", "need", "answered", "why", "note"] as const) el(k).value = l[k];
+    for (const k of ["quoted", "paid", "kept"] as const) el(k).value = l[k] === null ? "" : String(l[k]);
+    form.querySelector<HTMLInputElement>(`[name=outcome][value=${l.outcome}]`)!.checked = true;
+    $("form-title").textContent = "Edit lead"; $("save").textContent = "Save changes"; $("cancel").hidden = false; $("status").textContent = "";
+    show();
+    form.scrollIntoView({ behavior: "smooth" });
+  }
+  form.addEventListener("change", show);
+  $("cancel").onclick = reset;
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const outcome = get("outcome") as Outcome;
+    const id = get("id") || `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`;
+    const lead: Lead = {
+      id, date: get("date"), source: get("source"), need: get("need"), answered: get("answered"), outcome, quoted: num(get("quoted")),
+      paid: outcome === "booked" ? num(get("paid")) : null, kept: outcome === "booked" ? num(get("kept")) : null,
+      why: outcome === "lost" ? get("why") : "", note: get("note").trim(), updated: Date.now(),
+    };
+    log.leads = [...log.leads.filter((x) => x.id !== id), lead];
+    const ok = save();
+    render(); reset();
+    $("status").textContent = ok ? "Saved." : "This browser won't save it. Send a copy now, or turn off private browsing.";
+  });
+  for (const k of ["search", "lsa"]) $(`spend-${k}`).addEventListener("input", (e) => {
+    log.spend[k] = num((e.target as HTMLInputElement).value); save(); render();
+  });
+
+  function download(name: string, type: string, body: string) {
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([body], { type })); a.download = name; a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 10000);
+  }
+  const say = (t: string) => ($("copy-status").textContent = t);
+  $("send").onclick = async () => {
+    const name = `bonet-leads-${today()}.txt`, body = JSON.stringify(log);
+    const file = new File([body], name, { type: "text/plain" });
+    if (navigator.canShare?.({ files: [file] })) {
+      try { await navigator.share({ files: [file], title: "Bonet lead log" }); say("Copy sent."); return; }
+      catch (err) { if ((err as Error).name === "AbortError") return; }
+    }
+    download(name, "text/plain", body);
+    say("Copy downloaded. Text or email that file.");
+  };
+  $("load").onclick = () => $("file").click();
+  $("file").addEventListener("change", async (e) => {
+    const input = e.target as HTMLInputElement, f = input.files?.[0];
+    input.value = "";
+    if (!f) return;
+    try {
+      const raw = JSON.parse(await f.text());
+      if (!Array.isArray(raw?.leads)) throw new Error();
+      const other = clean(raw);
+      for (const [id, t] of Object.entries(other.gone)) log.gone[id] = Math.max(log.gone[id] ?? 0, t);
+      const all = new Map(log.leads.map((l) => [l.id, l]));
+      for (const l of other.leads) if ((all.get(l.id)?.updated ?? -1) < l.updated) all.set(l.id, l);
+      log.leads = [...all.values()].filter((l) => (log.gone[l.id] ?? -1) < l.updated);
+      for (const k of ["search", "lsa"]) log.spend[k] = Math.max(log.spend[k] ?? 0, other.spend[k] ?? 0) || null;
+      const ok = save(); render();
+      say(ok ? `Loaded. ${log.leads.length} leads in the log.` : "Loaded, but this browser won't save it.");
+    } catch { say("That file isn't a lead log copy. Pick the one that starts with bonet-leads."); }
+  });
+  $("csv").onclick = () => {
+    // A leading = + - @ would run as a formula in a spreadsheet.
+    const cell = (v: string | number | null) => { const s = v === null ? "" : typeof v === "string" && /^[=+\-@\t\r]/.test(v) ? `'${v}` : String(v); return `"${s.replace(/"/g, '""')}"`; };
+    const head = ["Date", "Source", "Needed", "Answered", "Quoted", "Outcome", "Why lost", "Paid", "Kept", "Note"];
+    const rows = [...log.leads].sort((a, b) => a.date.localeCompare(b.date)).map((l) => [l.date, sourceName(l.source), l.need, l.answered, l.quoted, l.outcome, l.why, l.paid, l.kept, l.note]);
+    download(`bonet-leads-${today()}.csv`, "text/csv", "\ufeff" + [head, ...rows].map((r) => r.map(cell).join(",")).join("\r\n"));
+    say("Spreadsheet downloaded.");
+  };
+
+  navigator.storage?.persist?.().catch(() => {});
+  reset(); render();
+</script>

@@ -1,0 +1,233 @@
+---
+// Unlisted water heater price sheet for Leo. He fills in his prices and costs
+// (kept in this browser only), and shows or prints the customer half. Same
+// setup as the other /preview/ pages. The three options match the ones on the
+// water heater ad page (src/data/ad-campaigns.ts).
+import Layout from "../../../layouts/Layout.astro";
+import { getCampaign } from "../../../data/ad-campaigns";
+import { PHONE_DISPLAY } from "../../../lib/contact";
+import { FIELD_CLASS as field } from "../../../lib/quote-form";
+
+const c = getCampaign("water-heater");
+const en = c.en.page.options!.items;
+const es = c.es.page.options!.items;
+const costs = [["price", "Your price"], ["unit", "The heater"], ["parts", "Parts and permit"], ["other", "Helper, gas, other"]];
+
+const sheet = {
+  en: {
+    title: "Your water heater options", sub: "One price for each, installed. You pick.", warranty: "Warranty:", ask: "Ask Leo",
+    incTitle: "Every option includes", inc: ["Removing and hauling away the old heater", "Installation and testing", "Bringing the connections up to code"],
+    moreTitle: "What could change the price", more: "A new gas line or venting, moving the heater, or repairs we find. Leo tells you the cost before any work starts.",
+    foot: "Leo Bonet, owner · License CFC1434246 · Licensed & insured", date: "Quoted",
+  },
+  es: {
+    title: "Sus opciones de calentador", sub: "Un precio para cada uno, ya instalado. Usted escoge.", warranty: "Garantía:", ask: "Pregúntele a Leo",
+    incTitle: "Todas las opciones incluyen", inc: ["Retirar y llevarnos el calentador viejo", "Instalación y prueba", "Conexiones según el código"],
+    moreTitle: "Qué podría cambiar el precio", more: "Una línea de gas o ventilación nueva, mover el calentador, o reparaciones que encontremos. Leo le dice el costo antes de empezar.",
+    foot: "Leo Bonet, dueño · Licencia CFC1434246 · Con licencia y seguro", date: "Cotizado",
+  },
+};
+const button = "inline-flex items-center justify-center border border-border bg-white hover:border-primary/50 text-text font-bold px-4 py-3 rounded-lg cursor-pointer transition-colors";
+---
+
+<Layout title="Water heater price sheet | Bonet Plumbing" description="Water heater price sheet for Bonet Plumbing." noindex={true} tracked={false} alternateLinks={false} hideCtaBar={true}>
+  <main id="main" class="bg-background min-h-screen">
+    <div data-private>
+      <header class="bg-primary-dark text-white">
+        <div class="max-w-5xl mx-auto px-4 py-8 md:py-12">
+          <h1 class="text-4xl md:text-5xl font-extrabold text-balance">Water heater price sheet</h1>
+          <p class="text-white/85 text-lg mt-3 max-w-2xl">Set three prices once and quote the same way every time. The customer picks between your options instead of arguing over one number.</p>
+        </div>
+      </header>
+
+      <section class="max-w-5xl mx-auto px-4 py-10 md:py-14">
+        <h2 class="text-3xl font-bold text-text">1. Set your prices</h2>
+        <p class="text-text-secondary mt-2 max-w-2xl">Only you see this part. Use your usual cost for a normal swap.</p>
+        <div class="grid md:grid-cols-3 gap-4 mt-6">
+          {en.map((o, i) => (
+            <fieldset class="bg-white border border-border rounded-xl p-5 min-w-0" data-option={i}>
+              <legend class="sr-only">{o.name}</legend>
+              <h3 class="text-xl font-bold text-text mb-4" aria-hidden="true">{o.name}</h3>
+              <div class="space-y-3">
+                {costs.map(([k, n]) => (
+                  <div class="grid grid-cols-[1fr_7rem] items-center gap-3">
+                    <label for={`${k}-${i}`} class:list={["text-text", k === "price" ? "font-bold" : ""]}>{n}</label>
+                    <input id={`${k}-${i}`} data-k={k} type="number" inputmode="decimal" min="0" step="any" placeholder="$" class={`${field} text-right`} />
+                  </div>
+                ))}
+                <div class="grid grid-cols-[1fr_7rem] items-center gap-3">
+                  <label for={`warranty-${i}`} class="text-text">Warranty</label>
+                  <input id={`warranty-${i}`} data-k="warranty" type="text" maxlength="24" placeholder="years" class={`${field} text-right`} />
+                </div>
+              </div>
+              <div class="mt-4 pt-4 border-t border-border">
+                <p class="flex justify-between items-baseline gap-3"><span class="font-bold text-text">You keep</span><span class="text-2xl font-extrabold text-primary-dark tabular-nums" data-keep>–</span></p>
+                <p class="text-sm text-text-secondary mt-1" data-limit></p>
+              </div>
+            </fieldset>
+          ))}
+        </div>
+        <div class="flex flex-wrap items-center gap-3 mt-6">
+          <button type="button" id="send" class={button}>Send these numbers to Gerell</button>
+          <p id="status" role="status" class="text-sm font-semibold text-primary"></p>
+        </div>
+        <p class="text-sm text-text-secondary mt-3">Saved on this phone, in this browser. Nothing goes on the website until Gerell adds it.</p>
+      </section>
+
+      <section class="bg-white border-y border-border">
+        <div class="max-w-5xl mx-auto px-4 py-10 md:py-14 md:grid md:grid-cols-2 md:gap-14">
+          <div>
+            <h2 class="text-3xl font-bold text-text">2. Quote it the same way</h2>
+            <ol class="mt-4 list-decimal pl-5 space-y-2 text-text text-lg">
+              <li>Look at the heater and the connections first.</li>
+              <li>Say if anything will add to the price, and how much.</li>
+              <li>Show all three options. Then stop talking and let them pick.</li>
+            </ol>
+          </div>
+          <div class="mt-10 md:mt-0">
+            <h2 class="text-3xl font-bold text-text">If they push on price</h2>
+            <ul class="mt-4 space-y-4 text-text text-lg">
+              <li>"If you want to spend less, the standard tank is the way to go. Same install either way."</li>
+              <li>"That's the full price. It covers the install, the code work and hauling the old one off."</li>
+              <li>"If their quote is lower, check that it covers the same things. I'm happy to look at it with you."</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <div class="max-w-5xl mx-auto px-4 pt-10 md:pt-14">
+        <h2 class="text-3xl font-bold text-text">3. Show the customer</h2>
+        <p class="text-text-secondary mt-2 max-w-2xl">This is all they see. Your costs stay hidden.</p>
+        <div class="flex flex-wrap gap-3 mt-5">
+          <button type="button" id="present" class="bg-primary hover:bg-primary-light text-white font-bold px-5 py-3 rounded-lg cursor-pointer">Show full screen</button>
+          <button type="button" id="lang" class={button}>Español</button>
+          <button type="button" id="print" class={button}>Print or save as PDF</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="max-w-5xl mx-auto px-4 py-6 md:py-8" data-sheet-wrap>
+      <button type="button" id="done" hidden class={`${button} mb-4`}>Close</button>
+      {(["en", "es"] as const).map((lang) => {
+        const s = sheet[lang];
+        return (
+          <article data-sheet={lang} lang={lang} hidden={lang !== "en"} class="bg-white border border-border rounded-xl p-5 md:p-9">
+            <div class="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 border-b-4 border-primary-dark pb-4">
+              <p class="text-2xl font-bold text-primary-dark font-heading">Bonet Plumbing</p>
+              <p class="font-bold text-text">{PHONE_DISPLAY}</p>
+            </div>
+            <h2 class="text-3xl md:text-4xl font-bold text-text mt-6 text-balance">{s.title}</h2>
+            <p class="text-text-secondary text-lg mt-1">{s.sub}</p>
+            <div class="grid sm:grid-cols-3 gap-4 mt-6" data-cards>
+              {(lang === "en" ? en : es).map((o, i) => (
+                <div class="border-2 border-border rounded-xl p-5 flex flex-col">
+                  <h3 class="text-xl font-bold text-text">{o.name}</h3>
+                  <p class="text-text-secondary mt-1.5 mb-4">{o.detail}</p>
+                  <p class="text-sm text-text mb-2" data-w={i} hidden><span class="font-bold">{s.warranty}</span> <span></span></p>
+                  <p class="mt-auto text-3xl font-extrabold text-primary-dark tabular-nums" data-p={i} data-ask={s.ask}>{s.ask}</p>
+                </div>
+              ))}
+            </div>
+            <div class="grid sm:grid-cols-2 gap-6 mt-7" data-cards>
+              <div>
+                <h3 class="font-bold text-text font-body">{s.incTitle}</h3>
+                <ul class="mt-1.5 list-disc pl-5 text-text-secondary space-y-1">{s.inc.map((x) => <li>{x}</li>)}</ul>
+              </div>
+              <div>
+                <h3 class="font-bold text-text font-body">{s.moreTitle}</h3>
+                <p class="mt-1.5 text-text-secondary">{s.more}</p>
+              </div>
+            </div>
+            <p class="mt-7 pt-4 border-t border-border text-sm text-text-secondary">{s.foot} · {s.date} <span data-date={lang}></span></p>
+          </article>
+        );
+      })}
+    </div>
+  </main>
+</Layout>
+
+<style is:global>
+  html[data-present] [data-private] { display: none; }
+  @media print {
+    @page { margin: 14mm; }
+    [data-private], #done { display: none !important; }
+    body, main { background: #fff !important; min-height: 0 !important; }
+    [data-sheet-wrap] { padding: 0 !important; max-width: none !important; }
+    [data-sheet] { border: 0 !important; padding: 0 !important; }
+    [data-sheet] [data-cards]:first-of-type, [data-sheet] [data-cards] { break-inside: avoid; }
+  }
+</style>
+
+<script>
+  const KEY = "bonet-water-heater-prices";
+  const KEYS = ["price", "unit", "parts", "other", "warranty"];
+  const $ = (id: string) => document.getElementById(id) as HTMLElement;
+  const money = (n: number) => `${n < 0 ? "-" : ""}$${Math.abs(Math.round(n)).toLocaleString("en-US")}`;
+  const boxes = [...document.querySelectorAll<HTMLElement>("[data-option]")];
+  const input = (b: HTMLElement, k: string) => b.querySelector<HTMLInputElement>(`[data-k="${k}"]`)!;
+  const value = (b: HTMLElement, k: string) => { const v = input(b, k).value; return v === "" ? null : Number(v); };
+
+  function keep(b: HTMLElement): number | null {
+    const p = value(b, "price"), u = value(b, "unit");
+    return p === null || u === null ? null : p - u - (value(b, "parts") ?? 0) - (value(b, "other") ?? 0);
+  }
+  function render() {
+    boxes.forEach((b, i) => {
+      const k = keep(b), p = value(b, "price"), w = input(b, "warranty").value.trim();
+      const out = b.querySelector<HTMLElement>("[data-keep]")!;
+      out.textContent = k === null ? "–" : money(k);
+      out.classList.toggle("text-red-700", k !== null && k <= 0);
+      b.querySelector("[data-limit]")!.textContent =
+        k === null ? "Add your price and the heater cost." : k <= 0 ? "You'd lose money at this price." : `To grow the ads, booking this job should cost under ${money(k / 2)}.`;
+      for (const el of document.querySelectorAll<HTMLElement>(`[data-p="${i}"]`)) el.textContent = p ? money(p) : el.dataset.ask!;
+      for (const el of document.querySelectorAll<HTMLElement>(`[data-w="${i}"]`)) {
+        el.hidden = !w;
+        const lang = el.closest<HTMLElement>("[data-sheet]")!.dataset.sheet;
+        el.lastElementChild!.textContent = /^\d+$/.test(w) ? `${w} ${lang === "es" ? (w === "1" ? "año" : "años") : w === "1" ? "year" : "years"}` : w;
+      }
+    });
+  }
+  try {
+    const saved = JSON.parse(localStorage.getItem(KEY) ?? "[]");
+    boxes.forEach((b, i) => KEYS.forEach((k) => { const v = saved?.[i]?.[k]; if (typeof v === "string") input(b, k).value = v; }));
+  } catch {}
+  for (const b of boxes) b.addEventListener("input", () => {
+    render();
+    try { localStorage.setItem(KEY, JSON.stringify(boxes.map((x) => Object.fromEntries(KEYS.map((k) => [k, input(x, k).value]))))); $("status").textContent = ""; }
+    catch { $("status").textContent = "This browser won't save these. Send them to Gerell before you close it."; }
+  });
+
+  for (const el of document.querySelectorAll<HTMLElement>("[data-date]"))
+    el.textContent = new Date().toLocaleDateString(el.dataset.date === "es" ? "es-US" : "en-US", { month: "long", day: "numeric", year: "numeric" });
+
+  $("lang").onclick = () => {
+    const sheets = [...document.querySelectorAll<HTMLElement>("[data-sheet]")];
+    sheets.forEach((s) => (s.hidden = !s.hidden));
+    const es = !sheets.find((s) => s.dataset.sheet === "es")!.hidden;
+    $("lang").textContent = es ? "English" : "Español";
+    $("done").textContent = es ? "Cerrar" : "Close";
+  };
+  const present = (on: boolean) => {
+    document.documentElement.toggleAttribute("data-present", on);
+    $("done").hidden = !on;
+    window.scrollTo(0, 0);
+    if (!on) $("present").scrollIntoView({ block: "center" });
+  };
+  $("present").onclick = () => present(true);
+  $("done").onclick = () => present(false);
+  $("print").onclick = () => window.print();
+
+  $("send").onclick = async () => {
+    const lines = boxes.map((b) => {
+      const n = b.querySelector("h3")!.textContent, k = keep(b), p = value(b, "price"), w = input(b, "warranty").value.trim();
+      return `${n}: ${p === null ? "no price yet" : money(p)}${k === null ? "" : `, keeps ${money(k)}`}${w ? `, warranty ${/^\d+$/.test(w) ? `${w} yr` : w}` : ""}`;
+    });
+    const text = `Water heater prices\n${lines.join("\n")}`;
+    if (navigator.share) {
+      try { await navigator.share({ text }); return; } catch (err) { if ((err as Error).name === "AbortError") return; }
+    }
+    try { await navigator.clipboard.writeText(text); $("status").textContent = "Copied. Paste it in a text to Gerell."; }
+    catch { $("status").textContent = "Couldn't copy. Take a screenshot instead."; }
+  };
+  render();
+</script>

@@ -103,14 +103,14 @@ const call = {
   ],
 };
 
-const prerequisites = [
+const prerequisites: { who: string; items: { do: string; why: string; link?: { href: string; text: string } }[] }[] = [
   {
     who: "Leo",
     items: [
       { do: "Say yes to the $1,000", why: "It's a test over a few months. He should be okay if it doesn't pay back." },
       { do: "Say how often same-day is realistic", why: "The ads and pages say he often can." },
-      { do: "Set three water heater prices, installed", why: "Standard tank, longer-warranty tank, tankless." },
-      { do: "Work out what he keeps on a basic tank swap", why: "After the tank, parts and gas. Every decision below uses this number." },
+      { do: "Set three water heater prices, installed", why: "Standard tank, longer-warranty tank, tankless.", link: { href: "/preview/prices/", text: "Open the price sheet" } },
+      { do: "Work out what he keeps on a basic tank swap", why: "After the tank, parts and gas. Every decision below uses this number. The price sheet works it out." },
       { do: "Send photos of water heaters he's put in", why: "Before and after is best." },
       { do: "Read the Spanish pages", why: "Fix anything that sounds off." },
       { do: "Have his license, insurance and ID ready", why: "Google asks for them for Local Services." },
@@ -126,7 +126,12 @@ const prerequisites = [
   },
   {
     who: "Together",
-    items: [{ do: "Decide who answers when Leo's on a job", why: "We pay for the lead whether or not anyone picks up." }],
+    items: [
+      { do: "Decide who answers when Leo's on a job", why: "We pay for the lead whether or not anyone picks up." },
+      { do: "Record a voicemail that says to text", why: "\"Text me and I'll call you right back.\"" },
+      { do: "Pick the hours the ads run", why: "Only when someone can answer." },
+      { do: "Try the lead log with a made-up lead", why: "Then delete it, so the real count starts at zero.", link: { href: "/preview/lead-log/", text: "Open the lead log" } },
+    ],
   },
 ];
 
@@ -195,7 +200,7 @@ const verdicts = [
                     {p.items.map((x) => (
                       <li class="flex gap-3">
                         <span class="w-5 h-5 mt-0.5 border-2 border-accent rounded shrink-0" aria-hidden="true"></span>
-                        <span><span class="block font-bold text-text">{x.do}</span><span class="block text-text-secondary">{x.why}</span></span>
+                        <span><span class="block font-bold text-text">{x.do}</span><span class="block text-text-secondary">{x.why}</span>{x.link && <a href={x.link.href} class="inline-block mt-1 font-bold text-primary underline underline-offset-4">{x.link.text}</a>}</span>
                       </li>
                     ))}
                   </ul>
@@ -274,6 +279,7 @@ const verdicts = [
             <li>Booked or not, and why not</li>
             <li>What he got paid and what he kept</li>
           </ul>
+          <p class="mt-5"><a href="/preview/lead-log/" class="font-bold text-primary underline underline-offset-4">Open the lead log</a></p>
         </div>
         <div class="mt-10 md:mt-0">
           <h2 class="text-3xl font-bold text-text">What this won't tell us</h2>
