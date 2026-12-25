@@ -1,0 +1,213 @@
+---
+// Landing page for one Google Ads campaign (/lp/<slug>/, /es/lp/<slug>/).
+// Copy lives in src/data/ad-campaigns.ts. No site navigation on purpose: a
+// paid click has three ways forward, which are call, text, and the short form.
+import { Image } from "astro:assets";
+import headshot from "../../assets/Headshot.jpeg";
+import logo from "../../assets/logo_with_text.jpeg";
+import Layout from "../../layouts/Layout.astro";
+import LangBadge from "../LangBadge.astro";
+import FormRating from "../FormRating.astro";
+import QuoteForm from "../QuoteForm.astro";
+import TextUsLink from "../TextUsLink.astro";
+import ClosureSwap from "../ClosureSwap.astro";
+import { FIELD_CLASS as field } from "../../lib/quote-form";
+import { PHONE_HREF, PHONE_DISPLAY } from "../../lib/contact";
+import { getReviews } from "../../lib/reviews";
+import { ADS_LIVE, LP_STRINGS, getCampaign } from "../../data/ad-campaigns";
+import { useI18n } from "../../i18n";
+
+interface Props {
+  slug: string;
+}
+const { locale, t, l } = useI18n(Astro.url);
+const campaign = getCampaign(Astro.props.slug);
+const { page } = campaign[locale];
+const s = LP_STRINGS[locale];
+
+const { reviews } = await getReviews();
+const review = reviews.find((r) => r.author === page.quote.author);
+if (!review?.text[locale]?.includes(page.quote.excerpt)) {
+  throw new Error(`Landing page ${campaign.slug}/${locale}: the quoted review no longer matches reviews.json. Pick a new excerpt.`);
+}
+// Never publish a page with a missing price.
+const options = page.options && (!ADS_LIVE || page.options.items.every((o) => o.price)) ? page.options : undefined;
+const callButton =
+  "inline-flex items-center justify-center gap-3 bg-accent hover:bg-accent-light text-primary-dark font-bold text-lg px-7 py-4 rounded-lg shadow-md transition-colors";
+---
+
+<Layout title={page.title} description={page.description} noindex={true} tracked={ADS_LIVE} quoteHref="#lp-form">
+  {!ADS_LIVE && (
+    <p class="bg-text text-white text-center text-xs font-medium px-4 py-2">{s.preview}</p>
+  )}
+  <header class="bg-white border-b border-border">
+    <div class="max-w-6xl mx-auto px-4 py-2.5 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2 min-w-0">
+        <Image src={logo} alt="" width={48} height={48} class="h-12 w-auto shrink-0" format="webp" quality={80} loading="eager" />
+        <span class="text-lg font-bold text-text truncate">{t.nav.brand}</span>
+      </div>
+      <LangBadge variant="nav" />
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="bg-primary-dark text-white">
+      <div class="max-w-6xl mx-auto px-4 py-9 md:py-16 lg:grid lg:grid-cols-[minmax(0,1fr)_26rem] lg:gap-14 lg:items-center">
+        <div>
+          <h1 class="text-4xl md:text-5xl lg:text-6xl font-extrabold leading-[1.1] text-balance mb-4">{page.h1}</h1>
+          <p class="text-white/85 text-lg max-w-xl mb-6">{page.intro}</p>
+          <a href={PHONE_HREF} data-hero-cta class={`${callButton} w-full sm:w-auto`}>
+            {s.call} {PHONE_DISPLAY}
+          </a>
+          <p class="mt-4"><TextUsLink hero tone="light" /></p>
+          <ul class="mt-7 space-y-2.5">
+            {page.proof.map((p) => (
+              <li class="flex items-start gap-3">
+                <svg class="w-5 h-5 mt-0.5 text-accent-light shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="3" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/>
+                </svg>
+                <span class="font-medium">{p}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div id="lp-form" class="scroll-mt-4 mt-9 lg:mt-0 bg-white text-text rounded-xl shadow-xl p-5 md:p-7">
+          <h2 class="text-2xl font-bold mb-1">{page.formHeading}</h2>
+          <p class="text-text-secondary text-sm mb-5"><ClosureSwap text={t.contact.responseTime} closed={t.closure.responseTime} /></p>
+          <QuoteForm id="lp-quote" action={l(t.quote.thankYouPath)}>
+            <div class="space-y-4">
+              <input type="hidden" name="service" value={campaign.service} />
+              <div>
+                <label for="lp-name" class="block text-sm font-semibold mb-1.5">{t.contact.name}</label>
+                <input type="text" id="lp-name" name="name" required autocomplete="name" placeholder={t.contact.namePlaceholder} class={field} />
+              </div>
+              <div>
+                <label for="lp-phone" class="block text-sm font-semibold mb-1.5">{t.contact.phone}</label>
+                <input type="tel" id="lp-phone" name="phone" required inputmode="tel" autocomplete="tel" placeholder={t.contact.phonePlaceholder} class={field} />
+              </div>
+              <div>
+                <label for="lp-photo" class="block text-sm font-semibold mb-1.5">
+                  {t.contact.photo} <span class="text-text-secondary text-xs font-normal">{t.contact.optional}</span>
+                </label>
+                <input type="file" id="lp-photo" name="photo" accept="image/*" class="w-full text-sm text-text-secondary file:mr-3 file:px-4 file:py-2.5 file:rounded-lg file:border file:border-border file:bg-background file:text-text file:font-semibold file:cursor-pointer cursor-pointer" />
+              </div>
+              <button type="submit" class="w-full bg-primary hover:bg-primary-light text-white font-bold text-lg py-4 rounded-lg shadow-md transition-colors cursor-pointer">{t.contact.submit}</button>
+              {!ADS_LIVE && (
+                <p id="lp-preview-note" role="status" class="hidden text-sm font-medium text-primary-dark bg-primary/10 rounded-lg px-4 py-3">{s.previewSent}</p>
+              )}
+              <FormRating />
+              <p class="text-text-secondary text-xs text-center">{t.contact.consent}</p>
+            </div>
+          </QuoteForm>
+        </div>
+      </div>
+    </section>
+
+    <section class="bg-white py-12 md:py-16">
+      <div class="max-w-5xl mx-auto px-4">
+        <h2 class="text-3xl font-bold text-text mb-7">{page.signsHeading}</h2>
+        <dl class="grid sm:grid-cols-2 gap-x-12 gap-y-6">
+          {page.signs.map((x) => (
+            <div class="border-t-2 border-accent pt-3">
+              <dt class="font-bold text-text text-lg">{x.title}</dt>
+              <dd class="text-text-secondary mt-1">{x.body}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    </section>
+
+    {options && (
+      <section class="bg-background-alt py-12 md:py-16">
+        <div class="max-w-5xl mx-auto px-4">
+          <h2 class="text-3xl font-bold text-text mb-1">{options.heading}</h2>
+          <p class="text-text-secondary mb-7">{options.intro}</p>
+          <div class="grid md:grid-cols-3 gap-4">
+            {options.items.map((o) => (
+              <div class="bg-white border border-border rounded-xl p-6 flex flex-col">
+                <h3 class="text-xl font-bold text-text">{o.name}</h3>
+                <p class="text-text-secondary mt-2 mb-6">{o.detail}</p>
+                {o.price ? (
+                  <p class="mt-auto text-3xl font-extrabold text-primary-dark">{o.price}</p>
+                ) : (
+                  <p class="mt-auto self-start border-2 border-dashed border-accent rounded-lg px-3 py-2 text-sm font-semibold text-text">{s.leoPrice}</p>
+                )}
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+    )}
+
+    <section class="bg-white py-12 md:py-16">
+      <div class="max-w-5xl mx-auto px-4 grid md:grid-cols-2 gap-10 md:gap-14">
+        <div>
+          <h2 class="text-3xl font-bold text-text mb-7">{page.stepsHeading}</h2>
+          <ol class="space-y-6">
+            {page.steps.map((x, i) => (
+              <li class="flex gap-4">
+                <span class="w-9 h-9 rounded-full bg-primary text-white font-bold flex items-center justify-center shrink-0" aria-hidden="true">{i + 1}</span>
+                <div>
+                  <h3 class="font-bold text-text text-lg font-body">{x.title}</h3>
+                  <p class="text-text-secondary">{x.body}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </div>
+        <div class="bg-background rounded-xl p-6 md:p-8 self-start">
+          <div class="flex items-center gap-4">
+            <Image src={headshot} alt={t.contact.ownerAlt} width={96} height={96} class="w-20 h-20 rounded-full object-cover object-[center_20%]" format="webp" quality={80} />
+            <div>
+              <p class="font-bold text-text text-lg">{t.contact.ownerName}</p>
+              <p class="text-text-secondary text-sm">{t.contact.ownerTitle}</p>
+              <p class="text-text-secondary text-sm">{t.contact.license}</p>
+            </div>
+          </div>
+          <blockquote class="mt-6 text-text text-lg leading-relaxed">"{page.quote.excerpt}"</blockquote>
+          <p class="mt-3 text-sm text-text-secondary">
+            {review.author}, Google{review.lang !== locale && ` · ${t.reviews.translatedBy}`}
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="bg-background py-12 md:py-16">
+      <div class="max-w-3xl mx-auto px-4">
+        <h2 class="text-3xl font-bold text-text mb-6">{s.faq}</h2>
+        <div class="space-y-6">
+          {page.faq.map((f) => (
+            <div>
+              <h3 class="font-bold text-text text-lg font-body">{f.q}</h3>
+              <p class="text-text-secondary mt-1">{f.a}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="bg-primary-dark text-white py-12 md:py-16 text-center">
+      <div class="max-w-3xl mx-auto px-4">
+        <h2 class="text-3xl md:text-4xl font-bold text-balance mb-6">{page.closing}</h2>
+        <a href={PHONE_HREF} class={`${callButton} w-full sm:w-auto`}>{s.call} {PHONE_DISPLAY}</a>
+        <p class="mt-4"><TextUsLink tone="light" /></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-primary-dark border-t border-white/15 text-white/75 text-xs text-center px-4 py-6">
+    <p>Bonet Plumbing LLC · {t.footer.licensed} · {t.footer.bbb}</p>
+    <p class="mt-2"><a href={l("/privacy-policy/")} class="underline underline-offset-2 hover:text-white">{t.footer.privacy}</a></p>
+  </footer>
+
+  {!ADS_LIVE && (
+    <script is:inline>
+      // Preview: show the note instead of sending Leo a fake lead.
+      document.getElementById('lp-quote').addEventListener('submit', function (e) {
+        e.preventDefault();
+        document.getElementById('lp-preview-note').classList.remove('hidden');
+      });
+    </script>
+  )}
+</Layout>

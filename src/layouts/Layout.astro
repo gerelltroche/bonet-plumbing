@@ -33,6 +33,10 @@ interface Props {
   quoteHref?: string;
   /** Hide the mobile Call/Text/Quote bar (e.g. on the form success page). */
   hideCtaBar?: boolean;
+  /** False loads no Google Analytics (ad previews). gtag() calls then go nowhere. */
+  tracked?: boolean;
+  /** False for a page with no twin in the other language. */
+  alternateLinks?: boolean;
 }
 
 const { locale, t } = useI18n(Astro.url);
@@ -52,6 +56,8 @@ const {
   geoLng = -81.1551,
   quoteHref = "#contact",
   hideCtaBar = false,
+  tracked = true,
+  alternateLinks = true,
 } = Astro.props;
 
 const siteUrl = SITE_URL;
@@ -103,7 +109,7 @@ const specialHours = CLOSURE
     )}
 
     <!-- Google Analytics 4. Key events: call_click, text_click, generate_lead (fired by FormSuccess). -->
-    <script is:inline async src="https://www.googletagmanager.com/gtag/js?id=G-E4KHF6FJDB"></script>
+    {tracked && <script is:inline async src="https://www.googletagmanager.com/gtag/js?id=G-E4KHF6FJDB"></script>}
     <script is:inline>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
@@ -123,7 +129,7 @@ const specialHours = CLOSURE
       // getAttribute, not form.name: the forms have a field called "name", which shadows it.
       document.addEventListener('submit', function (e) {
         var form = e.target;
-        if (form.getAttribute('name') !== 'contact') return;
+        if (e.defaultPrevented || form.getAttribute('name') !== 'contact') return;
         var source = location.search;
         try { if (!adParams.test(source)) source = sessionStorage.getItem('lead-source') || source; } catch (_) {}
         // Runs before the browser collects the fields, so Leo's submission shows page + source.
@@ -145,10 +151,10 @@ const specialHours = CLOSURE
 
     <!-- Canonical + language alternates -->
     <link rel="canonical" href={canonicalUrl} />
-    {alternates.map((a) => (
+    {alternateLinks && alternates.map((a) => (
       <link rel="alternate" hreflang={a.lang} href={a.href} />
     ))}
-    <link rel="alternate" hreflang="x-default" href={xDefault} />
+    {alternateLinks && <link rel="alternate" hreflang="x-default" href={xDefault} />}
 
     <!-- Open Graph -->
     <meta property="og:site_name" content="Bonet Plumbing LLC" />

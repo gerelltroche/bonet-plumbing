@@ -72,6 +72,13 @@ Ad and campaign tags (`gclid`, `utm_*`) are remembered for the visit and
 added to the `page` field of every quote form, so each lead email shows its
 source.
 
+**Ad pages.** `src/data/ad-campaigns.ts` holds the Google Ads copy and the
+landing page for each campaign, in both languages. The pages are at
+`/lp/<slug>/`; `/preview/ads/` shows Leo each ad next to its page. All are
+noindexed and unlinked. While `ADS_LIVE` is `false` they load no analytics and
+their forms don't send. Before launch, set it to `true`, and fill in the water
+heater prices or that section stays hidden.
+
 **Reviews.** `src/data/reviews.json` is the only source of review data; the
 Reviews section, the form rating line and the JSON-LD all read it through
 `src/lib/reviews.ts`. The build never calls Google. A GitHub Action

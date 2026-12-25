@@ -1,0 +1,467 @@
+// Google Ads campaigns: the ad copy and the landing page each ad leads to.
+//
+// ADS_LIVE is the one switch. While false, the landing pages (/lp/<slug>/ and
+// /es/lp/<slug>/) and Leo's preview (/preview/ads/) load no analytics, and the
+// quote form shows a notice instead of sending. Set it to true when the ads
+// launch: the landing pages start tracking and their forms start working.
+// They stay noindexed and out of the sitemap either way.
+import type { Locale } from "../i18n";
+
+export const ADS_LIVE = false;
+
+export interface PriceOption {
+  name: string;
+  detail: string;
+  /** Leo sets this, e.g. "$1,450". The options section stays off the live page until every option has one. */
+  price: string | null;
+}
+
+interface Ad {
+  /** Google allows 15 headlines (30 characters) and 4 descriptions (90). The first 3 headlines and first 2 descriptions are shown in the preview. */
+  headlines: string[];
+  descriptions: string[];
+  /** Display path after the domain, 15 characters each. */
+  path: [string, string?];
+  /** Example searches that would show the ad. */
+  searches: string[];
+}
+
+interface Landing {
+  title: string;
+  description: string;
+  h1: string;
+  intro: string;
+  proof: [string, string, string];
+  formHeading: string;
+  signsHeading: string;
+  signs: { title: string; body: string }[];
+  stepsHeading: string;
+  steps: { title: string; body: string }[];
+  options?: { heading: string; intro: string; items: PriceOption[] };
+  /** An exact excerpt of a review in reviews.json; the build fails if it doesn't match. */
+  quote: { author: string; excerpt: string };
+  faq: { q: string; a: string }[];
+  closing: string;
+}
+
+export interface Campaign {
+  slug: string;
+  /** Posted as `service` with the lead, and reported to GA4. */
+  service: string;
+  en: { ad: Ad; page: Landing };
+  es: { ad: Ad; page: Landing };
+}
+
+export const CAMPAIGNS: Campaign[] = [
+  {
+    slug: "water-heater",
+    service: "water-heater",
+    en: {
+      ad: {
+        path: ["water-heaters", "avalon-park"],
+        searches: ["water heater replacement near me", "water heater leaking", "tankless water heater install orlando"],
+        headlines: [
+          "Same-Day Water Heater Swap",
+          "Avalon Park Plumber",
+          "Price Agreed Before We Start",
+          "Water Heater Leaking?",
+          "No Hot Water? Call Leo",
+          "Water Heater Replacement",
+          "Tank & Tankless Installed",
+          "5.0 Stars on Google",
+          "Talk Directly to the Owner",
+          "Licensed & Insured Plumber",
+          "Old Water Heater Hauled Away",
+          "Free Estimates",
+          "Rinnai, Navien & Rheem",
+          "Serving East Orlando",
+          "Hablamos Español",
+        ],
+        descriptions: [
+          "Leaking or out of hot water? Most tanks replaced the same day. Price agreed upfront.",
+          "Leo, the owner, answers and does the work. Licensed, insured, 5.0 stars on Google.",
+          "Text a photo of your water heater for a quick quote. Old unit hauled away.",
+          "Tank or tankless, sized for your home and brought up to code. Free estimates.",
+        ],
+      },
+      page: {
+        title: "Water Heater Replacement in Avalon Park | Bonet Plumbing",
+        description: "Same-day water heater replacement in most cases across Avalon Park and East Orlando. Price agreed before we start.",
+        h1: "Water heater out? Get it replaced today.",
+        intro: "Leo replaces tank and tankless water heaters across Avalon Park and East Orlando, the same day in most cases.",
+        proof: ["Price agreed before any work starts", "Old water heater hauled away", "Leo, the owner, does the work"],
+        formHeading: "Get your water heater quote",
+        signsHeading: "Time to replace it?",
+        signs: [
+          { title: "Water under the tank", body: "A tank that leaks from the bottom can't be repaired. It needs to be replaced." },
+          { title: "Rusty hot water", body: "Rust that only shows on the hot side usually means the tank is wearing out inside." },
+          { title: "Popping or rumbling", body: "That's hard-water sediment cooking at the bottom of the tank." },
+          { title: "Over 8 years old", body: "Tanks last about 8 to 12 years here. Hard water pushes many to the short end." },
+        ],
+        stepsHeading: "How it works",
+        steps: [
+          { title: "Call, or text a photo", body: "A photo of the heater and its label lets Leo quote faster." },
+          { title: "Agree on the price", body: "You know what it costs before he starts." },
+          { title: "Hot water again", body: "New unit in, connections up to code, old one gone." },
+        ],
+        options: {
+          heading: "Pick the one that fits",
+          intro: "One set price for each, installed.",
+          items: [
+            { name: "Standard tank", detail: "Same size as the one you have. The quickest way back to hot water.", price: null },
+            { name: "Longer-warranty tank", detail: "Same footprint, with more years of coverage from the manufacturer.", price: null },
+            { name: "Tankless", detail: "Endless hot water, a longer life, and your garage floor back.", price: null },
+          ],
+        },
+        quote: {
+          author: "Expedition",
+          excerpt: "He took care of the job efficiently, completed the work in a timely manner, and made sure everything was done right.",
+        },
+        faq: [
+          { q: "Can you really do it the same day?", a: "In most cases, yes, for a straightforward tank swap. Tankless conversions take more planning because of the gas line and venting." },
+          { q: "Can mine be repaired instead?", a: "Sometimes. A bad thermostat, heating element or gas valve on a newer unit is worth fixing, and Leo will tell you if it is. A leaking tank isn't." },
+          { q: "Is tankless worth it?", a: "For a lot of families it is: endless hot water, lower energy bills and a 15 to 20 year life. It often needs a bigger gas line and new venting, so get both prices and compare." },
+        ],
+        closing: "Don't wait for the garage to flood.",
+      },
+    },
+    es: {
+      ad: {
+        path: ["calentadores", "avalon-park"],
+        searches: ["plomero cerca de mí", "calentador de agua roto", "cambiar calentador de agua orlando"],
+        headlines: [
+          "Calentador Nuevo el Mismo Día",
+          "Plomero en Avalon Park",
+          "Precio Acordado de Antemano",
+          "¿Su Calentador Gotea?",
+          "¿Sin Agua Caliente?",
+          "Cambio de Calentador de Agua",
+          "Con Tanque o Sin Tanque",
+          "5.0 Estrellas en Google",
+          "Hable Directo con el Dueño",
+          "Plomero con Licencia y Seguro",
+          "Nos Llevamos el Viejo",
+          "Presupuestos Gratis",
+          "Rinnai, Navien y Rheem",
+          "Servicio en East Orlando",
+          "Atención en Español",
+        ],
+        descriptions: [
+          "¿Gotea o no hay agua caliente? Casi siempre lo cambiamos el mismo día.",
+          "Leo, el dueño, contesta y hace el trabajo. Con licencia, seguro y 5.0 en Google.",
+          "Mande una foto de su calentador y reciba su precio más rápido.",
+          "Con tanque o sin tanque, del tamaño justo para su casa. Presupuestos gratis.",
+        ],
+      },
+      page: {
+        title: "Cambio de Calentador de Agua en Avalon Park | Bonet Plumbing",
+        description: "Cambio de calentador de agua el mismo día en la mayoría de los casos, en Avalon Park y East Orlando. Precio acordado antes de empezar.",
+        h1: "¿Se dañó el calentador? Se lo cambiamos hoy.",
+        intro: "Leo cambia calentadores de agua con tanque y sin tanque en Avalon Park y East Orlando, el mismo día en la mayoría de los casos.",
+        proof: ["Precio acordado antes de empezar", "Nos llevamos el calentador viejo", "Leo, el dueño, hace el trabajo"],
+        formHeading: "Pida el precio de su calentador",
+        signsHeading: "¿Ya es hora de cambiarlo?",
+        signs: [
+          { title: "Agua debajo del tanque", body: "Un tanque que gotea por abajo no se puede reparar. Hay que cambiarlo." },
+          { title: "Agua caliente oxidada", body: "Si el óxido sale solo con el agua caliente, el tanque se está gastando por dentro." },
+          { title: "Truena o retumba", body: "Es el sedimento del agua dura que se cocina en el fondo del tanque." },
+          { title: "Más de 8 años", body: "Aquí un tanque dura de 8 a 12 años, y el agua dura acorta la vida de muchos." },
+        ],
+        stepsHeading: "Cómo funciona",
+        steps: [
+          { title: "Llame o mande una foto", body: "Con una foto del calentador y su etiqueta, Leo cotiza más rápido." },
+          { title: "Acuerden el precio", body: "Usted sabe cuánto cuesta antes de que empiece." },
+          { title: "Agua caliente otra vez", body: "Calentador nuevo, conexiones según el código, y el viejo se va." },
+        ],
+        options: {
+          heading: "Escoja el que le conviene",
+          intro: "Un precio fijo para cada uno, ya instalado.",
+          items: [
+            { name: "Tanque estándar", detail: "Del mismo tamaño que el suyo. La forma más rápida de volver a tener agua caliente.", price: null },
+            { name: "Tanque con más garantía", detail: "Ocupa el mismo espacio, con más años de cobertura del fabricante.", price: null },
+            { name: "Sin tanque", detail: "Agua caliente sin fin, más años de vida y más espacio en su garaje.", price: null },
+          ],
+        },
+        quote: {
+          author: "Expedition",
+          excerpt: "Realizó el trabajo con eficiencia, lo completó a tiempo y se aseguró de que todo quedara perfecto.",
+        },
+        faq: [
+          { q: "¿De verdad lo cambian el mismo día?", a: "En la mayoría de los casos, sí, cuando es un cambio sencillo de tanque. Pasar a un sistema sin tanque requiere más planificación por la línea de gas y la ventilación." },
+          { q: "¿No se puede reparar el mío?", a: "A veces. Un termostato, una resistencia o una válvula de gas en un equipo más nuevo sí vale la pena repararlos, y Leo se lo dirá. Un tanque que gotea, no." },
+          { q: "¿Vale la pena uno sin tanque?", a: "Para muchas familias, sí: agua caliente sin fin, menos gasto de energía y de 15 a 20 años de vida. Muchas veces necesita una línea de gas más grande y ventilación nueva, así que pida los dos precios y compare." },
+        ],
+        closing: "No espere a que se inunde el garaje.",
+      },
+    },
+  },
+  {
+    slug: "drain-cleaning",
+    service: "drain-cleaning",
+    en: {
+      ad: {
+        path: ["drain-cleaning", "east-orlando"],
+        searches: ["drain cleaning near me", "clogged drain plumber", "kitchen sink backed up"],
+        headlines: [
+          "Clogged Drain? Cleared Today",
+          "East Orlando Drain Cleaning",
+          "Price Agreed Before We Start",
+          "Drain Backing Up?",
+          "Slow Sink or Shower?",
+          "Same-Day Drain Service",
+          "5.0 Stars on Google",
+          "Talk Directly to the Owner",
+          "Licensed & Insured Plumber",
+          "Avalon Park Plumber",
+          "Free Estimates",
+          "Hablamos Español",
+        ],
+        descriptions: [
+          "Slow sink, gurgling shower or full backup? Same-day service, price agreed upfront.",
+          "Leo, the owner, answers and does the work. Licensed, insured, 5.0 stars on Google.",
+          "Keeps clogging? We run a camera down the line and show you why.",
+        ],
+      },
+      page: {
+        title: "Drain Cleaning in East Orlando | Bonet Plumbing",
+        description: "Same-day drain cleaning in Avalon Park and East Orlando. Price agreed before we start.",
+        h1: "Drain backed up? Get it cleared today.",
+        intro: "Kitchen sinks, showers, tubs and main lines across Avalon Park and East Orlando, with same-day service.",
+        proof: ["Price agreed before any work starts", "No mess left behind", "Leo, the owner, does the work"],
+        formHeading: "Get your drain quote",
+        signsHeading: "Sound familiar?",
+        signs: [
+          { title: "Slow sink or tub", body: "Usually a clog close to the drain, and usually a quick job." },
+          { title: "Gurgling", body: "Air is getting trapped behind a blockage further down the line." },
+          { title: "Several drains at once", body: "That points to the main line. Stop running water and call." },
+          { title: "Same clog, again", body: "A drain that keeps backing up has a cause. A camera shows what it is." },
+        ],
+        stepsHeading: "How it works",
+        steps: [
+          { title: "Call or text", body: "Say which drains are backed up and for how long." },
+          { title: "Agree on the price", body: "You know what it costs before he starts." },
+          { title: "Drains flowing again", body: "If something bigger is wrong, he shows you before suggesting anything." },
+        ],
+        quote: {
+          author: "Sharon Gryskiewicz",
+          excerpt: "Leo came quickly, fixed the problem and was very professional.",
+        },
+        faq: [
+          { q: "Can you come today?", a: "We offer same-day service. Call and Leo will tell you when he can be there." },
+          { q: "Should I try a drain cleaner first?", a: "Skip it. Chemical cleaners can damage pipes, and they make the drain dangerous to work on if they don't clear it." },
+          { q: "Why does it keep clogging?", a: "Grease, roots or a low spot in the pipe are common causes. A camera inspection shows which one, so you're not paying for the same clog twice." },
+        ],
+        closing: "Get your drains moving again.",
+      },
+    },
+    es: {
+      ad: {
+        path: ["drenajes", "east-orlando"],
+        searches: ["destapar drenaje cerca de mí", "plomero drenaje tapado", "fregadero tapado"],
+        headlines: [
+          "¿Drenaje Tapado? Llame Hoy",
+          "Destape de Drenajes",
+          "Precio Acordado de Antemano",
+          "Servicio el Mismo Día",
+          "5.0 Estrellas en Google",
+          "Hable Directo con el Dueño",
+          "Plomero con Licencia y Seguro",
+          "Plomero en Avalon Park",
+          "Presupuestos Gratis",
+          "Atención en Español",
+        ],
+        descriptions: [
+          "¿Fregadero lento o drenaje tapado? Servicio el mismo día y precio acordado antes.",
+          "Leo, el dueño, contesta y hace el trabajo. Con licencia, seguro y 5.0 en Google.",
+          "¿Se tapa una y otra vez? Pasamos una cámara y le mostramos por qué.",
+        ],
+      },
+      page: {
+        title: "Destape de Drenajes en East Orlando | Bonet Plumbing",
+        description: "Destape de drenajes el mismo día en Avalon Park y East Orlando. Precio acordado antes de empezar.",
+        h1: "¿Drenaje tapado? Se lo destapamos hoy.",
+        intro: "Fregaderos, duchas, bañeras y líneas principales en Avalon Park y East Orlando, con servicio el mismo día.",
+        proof: ["Precio acordado antes de empezar", "Sin dejar desorden", "Leo, el dueño, hace el trabajo"],
+        formHeading: "Pida el precio de su destape",
+        signsHeading: "¿Le suena conocido?",
+        signs: [
+          { title: "Fregadero o bañera lentos", body: "Casi siempre es un tapón cerca del desagüe, y suele ser un trabajo rápido." },
+          { title: "Gorgoteo", body: "Hay aire atrapado detrás de un tapón más adentro en la línea." },
+          { title: "Varios drenajes a la vez", body: "Eso apunta a la línea principal. No use más agua y llame." },
+          { title: "El mismo tapón, otra vez", body: "Si se tapa una y otra vez, hay una causa. Una cámara la muestra." },
+        ],
+        stepsHeading: "Cómo funciona",
+        steps: [
+          { title: "Llame o escriba", body: "Diga qué drenajes están tapados y desde cuándo." },
+          { title: "Acuerden el precio", body: "Usted sabe cuánto cuesta antes de que empiece." },
+          { title: "Los drenajes fluyen otra vez", body: "Si hay un problema mayor, se lo muestra antes de recomendarle nada." },
+        ],
+        quote: {
+          author: "Sharon Gryskiewicz",
+          excerpt: "Leo llegó rápidamente, solucionó el problema y fue muy profesional.",
+        },
+        faq: [
+          { q: "¿Pueden venir hoy?", a: "Ofrecemos servicio el mismo día. Llame y Leo le dirá a qué hora puede llegar." },
+          { q: "¿Pruebo primero con un destapador químico?", a: "Mejor no. Los químicos pueden dañar la tubería y, si no la destapan, hacen peligroso trabajar en ella." },
+          { q: "¿Por qué se tapa tanto?", a: "La grasa, las raíces o un hundimiento en la tubería son causas comunes. Una inspección con cámara muestra cuál es, para que no pague dos veces por el mismo tapón." },
+        ],
+        closing: "Haga que sus drenajes vuelvan a fluir.",
+      },
+    },
+  },
+  {
+    slug: "repiping",
+    service: "repiping",
+    en: {
+      ad: {
+        path: ["repiping", "east-orlando"],
+        searches: ["repipe house cost orlando", "cpvc pipe replacement", "pinhole leak plumber"],
+        headlines: [
+          "Whole-Home Repipe, 1-3 Days",
+          "East Orlando Repiping",
+          "Price Agreed Before We Start",
+          "Another Pinhole Leak?",
+          "CPVC Cracking? Repipe in PEX",
+          "Polybutylene Replacement",
+          "Drywall Patched Behind Us",
+          "5.0 Stars on Google",
+          "Talk Directly to the Owner",
+          "Licensed & Insured Plumber",
+          "Free Repipe Estimates",
+          "Hablamos Español",
+        ],
+        descriptions: [
+          "Leaks in more than one spot? Most homes repiped in 1-3 days. Price agreed upfront.",
+          "Homes from the 2000s were often piped in CPVC, which turns brittle. Free estimates.",
+          "Leo, the owner, inspects, quotes and does the work. Licensed, insured, 5.0 stars.",
+        ],
+      },
+      page: {
+        title: "Whole-Home Repiping in East Orlando | Bonet Plumbing",
+        description: "Whole-home repiping in PEX or copper, 1 to 3 days for most homes. Price agreed before we start.",
+        h1: "Another pinhole leak? Fix it for good.",
+        intro: "Leo repipes homes across Avalon Park and East Orlando in PEX or copper, in 1 to 3 days for most homes.",
+        proof: ["Price agreed before any work starts", "Drywall patched behind us", "Leo, the owner, does the work"],
+        formHeading: "Get your repipe estimate",
+        signsHeading: "Do you need a repipe?",
+        signs: [
+          { title: "Leaks in more than one spot", body: "The second leak is the sign. The pipe is failing, not just the fitting." },
+          { title: "CPVC from the 2000s", body: "The cream-colored pipe in many homes here turns brittle after 15 to 20 years in a hot attic." },
+          { title: "Gray polybutylene", body: "Installed from 1978 to 1995. It can fail without warning." },
+          { title: "Rusty water, low pressure", body: "Galvanized steel rusts shut from the inside." },
+        ],
+        stepsHeading: "How it works",
+        steps: [
+          { title: "Free inspection", body: "Leo looks at the pipe and tells you if a partial repipe is enough." },
+          { title: "Agree on the price", body: "You know what it costs before he starts." },
+          { title: "Done in 1 to 3 days", body: "Room by room for most homes, with the drywall patched." },
+        ],
+        quote: {
+          author: "Expedition",
+          excerpt: "It is refreshing to work with someone who is knowledgeable, dependable, courteous, and takes pride in his work.",
+        },
+        faq: [
+          { q: "Will I be without water for days?", a: "We work room by room and restore water service as quickly as possible. Leo will walk you through the plan before he starts." },
+          { q: "Do I need the whole house done?", a: "Not always. If one run is failing, a partial repipe can be the smart call, and Leo will say so." },
+          { q: "PEX or copper?", a: "We mostly use PEX: flexible, corrosion-resistant and backed by a long warranty. Copper is available if you prefer it." },
+        ],
+        closing: "Stop patching the same pipe.",
+      },
+    },
+    es: {
+      ad: {
+        path: ["tuberias", "east-orlando"],
+        searches: ["cambio de tuberías casa orlando", "fuga de agua en la pared", "plomero cerca de mí"],
+        headlines: [
+          "Tuberías Nuevas en 1-3 Días",
+          "Cambio Completo de Tuberías",
+          "Precio Acordado de Antemano",
+          "¿Otra Fuga en la Pared?",
+          "Reemplazo de CPVC con PEX",
+          "5.0 Estrellas en Google",
+          "Hable Directo con el Dueño",
+          "Plomero con Licencia y Seguro",
+          "Presupuestos Gratis",
+          "Atención en Español",
+        ],
+        descriptions: [
+          "¿Fugas en más de un lugar? Casi todas las casas quedan listas en 1 a 3 días.",
+          "Leo, el dueño, inspecciona, cotiza y hace el trabajo. Con licencia y seguro.",
+          "Muchas casas de los 2000 tienen CPVC, que se vuelve quebradizo. Presupuesto gratis.",
+        ],
+      },
+      page: {
+        title: "Cambio de Tuberías en East Orlando | Bonet Plumbing",
+        description: "Cambio completo de tuberías en PEX o cobre, de 1 a 3 días en la mayoría de las casas. Precio acordado antes de empezar.",
+        h1: "¿Otra fuga? Resuélvalo de una vez.",
+        intro: "Leo cambia las tuberías de casas en Avalon Park y East Orlando con PEX o cobre, de 1 a 3 días en la mayoría de las casas.",
+        proof: ["Precio acordado antes de empezar", "Reparamos el drywall al terminar", "Leo, el dueño, hace el trabajo"],
+        formHeading: "Pida su presupuesto de tuberías",
+        signsHeading: "¿Necesita cambiar las tuberías?",
+        signs: [
+          { title: "Fugas en más de un lugar", body: "La segunda fuga es la señal. Está fallando la tubería, no solo la unión." },
+          { title: "CPVC de los años 2000", body: "El tubo color crema de muchas casas de aquí se vuelve quebradizo tras 15 a 20 años en un ático caliente." },
+          { title: "Polibutileno gris", body: "Se instaló de 1978 a 1995. Puede fallar sin aviso." },
+          { title: "Agua oxidada, poca presión", body: "El acero galvanizado se cierra de óxido por dentro." },
+        ],
+        stepsHeading: "Cómo funciona",
+        steps: [
+          { title: "Inspección gratis", body: "Leo revisa la tubería y le dice si basta con un cambio parcial." },
+          { title: "Acuerden el precio", body: "Usted sabe cuánto cuesta antes de que empiece." },
+          { title: "Listo en 1 a 3 días", body: "Cuarto por cuarto en la mayoría de las casas, con el drywall reparado." },
+        ],
+        quote: {
+          author: "Expedition",
+          excerpt: "Es un placer trabajar con alguien tan competente, confiable, cortés y que se enorgullece de su trabajo.",
+        },
+        faq: [
+          { q: "¿Me quedo sin agua varios días?", a: "Trabajamos cuarto por cuarto y restablecemos el agua lo antes posible. Leo le explica el plan antes de empezar." },
+          { q: "¿Hay que cambiar toda la casa?", a: "No siempre. Si falla un solo tramo, puede bastar con un cambio parcial, y Leo se lo dirá." },
+          { q: "¿PEX o cobre?", a: "Usamos sobre todo PEX: flexible, resistente a la corrosión y con una garantía larga. También hay cobre si lo prefiere." },
+        ],
+        closing: "Deje de parchar la misma tubería.",
+      },
+    },
+  },
+];
+
+// Google rejects ads over these limits, so catch it at build time.
+for (const c of CAMPAIGNS) {
+  for (const lang of ["en", "es"] as const) {
+    const { ad } = c[lang];
+    const over = [
+      ...ad.headlines.filter((h) => h.length > 30),
+      ...ad.descriptions.filter((d) => d.length > 90),
+      ...ad.path.filter((p) => p && p.length > 15),
+    ];
+    if (over.length) throw new Error(`Ad copy too long in ${c.slug}/${lang}: ${over.join(" | ")}`);
+  }
+}
+
+export function getCampaign(slug: string): Campaign {
+  const c = CAMPAIGNS.find((x) => x.slug === slug);
+  if (!c) throw new Error(`No ad campaign "${slug}"`);
+  return c;
+}
+
+/** Labels on the landing pages that aren't specific to one campaign. */
+export const LP_STRINGS: Record<Locale, {
+  preview: string; previewSent: string; leoPrice: string; faq: string; call: string; or: string;
+}> = {
+  en: {
+    preview: "Preview only. The form doesn't send.",
+    previewSent: "This is a preview, so nothing was sent. On the live page, this goes straight to Leo.",
+    leoPrice: "Leo sets the price",
+    faq: "Common questions",
+    call: "Call",
+    or: "Rather not call?",
+  },
+  es: {
+    preview: "Vista previa. El formulario no envía nada.",
+    previewSent: "Esto es una vista previa, así que no se envió nada. En la página activa, le llega directo a Leo.",
+    leoPrice: "Leo pone el precio",
+    faq: "Preguntas frecuentes",
+    call: "Llame al",
+    or: "¿Prefiere no llamar?",
+  },
+};
