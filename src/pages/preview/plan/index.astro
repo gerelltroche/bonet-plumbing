@@ -31,7 +31,7 @@ const steps: Step[] = [
     ],
     gerell: ["Send a real test quote through the site", "Mark quote requests as a key event in Analytics", "Put Leo's prices and photos on the page and turn it on"],
     look: ["The test quote reaches Leo's phone", "The test shows up in Analytics as one lead", "We know what Leo keeps per job. Every decision below uses that number."],
-    next: [{ label: "Move on when", text: "all three are true." }],
+    next: [{ label: "Open the accounts when", text: "the test quote reached Leo, Analytics counted it, and we know what he keeps per job." }],
   },
   {
     spent: "$0",
@@ -39,11 +39,11 @@ const steps: Step[] = [
     title: "Open the accounts",
     what: "Leo owns the accounts, Gerell runs them. We also start the Local Services paperwork now, because Google checks license, insurance and background first and that can take a while.",
     leo: ["Open Google Ads from the $500 offer on his Business Profile, with his card", "Add Gerell as an admin", "Send in license, insurance and ID for Local Services"],
-    gerell: ["Connect Analytics and turn on call reporting", "Build the water heater ads and leave them paused", "Ask Google: if Local Services runs at the same time, does Leo still get the $500?"],
-    look: ["The $500 offer shows under Promotions before the first dollar is spent. If it isn't there, spending won't count toward it.", "A clear yes or no from Google on running both"],
+    gerell: ["Connect Analytics and turn on call reporting", "Build the water heater ads and leave them paused", "Ask Google Ads support: \"If we run Local Services Ads at the same time as search ads, does Leo still get the $500 credit?\""],
+    look: ["The $500 offer shows under Promotions before the first dollar is spent. If it isn't there, spending won't count toward it.", "A clear answer from Google on whether running both kinds of ads costs Leo the $500 credit"],
     next: [
-      { label: "If Google says yes", text: "start step 6 as soon as Leo is approved." },
-      { label: "If no, or not sure", text: "hold step 6 until the $500 is in the account." },
+      { label: "If running both keeps the $500 credit", text: "start Local Services Ads (step 6) as soon as Google approves Leo." },
+      { label: "If running both could lose the $500 credit, or Google isn't sure", text: "wait on Local Services Ads until the $500 is in the account." },
     ],
   },
   {
@@ -55,8 +55,8 @@ const steps: Step[] = [
     gerell: ["Read every search that triggered an ad", "Block the wrong ones, like DIY, parts, jobs and other cities"],
     look: ["Searches from people who need a water heater replaced", "Clicks from our area", "Not booked jobs yet. This is only about 4 or 5 clicks."],
     next: [
-      { label: "Mostly good searches", text: "keep going." },
-      { label: "Mostly junk", text: "tighten the search list before spending more." },
+      { label: "If most searches are people who need a water heater", text: "keep going." },
+      { label: "If most searches are junk", text: "tighten the search list before spending more." },
     ],
   },
   {
@@ -68,8 +68,8 @@ const steps: Step[] = [
     gerell: ["Match each lead to its ad", "Check the page on a phone again"],
     look: ["At least one call, text or quote request", "If Leo quoted and lost it, why: price, timing, or they were just looking"],
     next: [
-      { label: "One or more", text: "keep going, even if it didn't book." },
-      { label: "None", text: "pause for a day or two and change the ad or the page. Then turn it back on, because the $500 has a 60-day clock." },
+      { label: "If at least one person reached out", text: "keep going, even if it didn't book." },
+      { label: "If nobody reached out", text: "pause for a day or two and change the ad or the page. Then turn it back on, because the $500 has a 60-day clock." },
     ],
   },
   {
@@ -80,8 +80,8 @@ const steps: Step[] = [
     gerell: ["Confirm the account shows more than $500 used, before tax", "Pause the search ads", "Add it up: leads, booked jobs, what each one cost"],
     look: ["About 2 leads and maybe 1 booked job, going by averages", "Past $500 inside the 60 days"],
     next: [
-      { label: "Then", text: "Google adds the $500, usually within 42 days. It expires 60 days after that." },
-      { label: "Don't", text: "call it a win or a loss on one job. It's too few to know." },
+      { label: "Once we pass $500", text: "Google adds its $500 credit, usually within 42 days. It expires 60 days after that." },
+      { label: "If only one job booked, or none", text: "don't call it a win or a loss yet. It's too few to know." },
     ],
   },
   {
@@ -93,7 +93,7 @@ const steps: Step[] = [
     gerell: ["Set the weekly limit", "Log every lead next to the search ones"],
     look: ["About 8 leads and 3 or 4 booked jobs, going by averages", "How many are water heaters and how many are small jobs", "What each booked job cost us"],
     next: [
-      { label: "None booked after 4 leads", text: "pause and go over the calls together before spending the rest." },
+      { label: "If 4 leads come in and none book", text: "pause and go over the calls together before spending the rest." },
     ],
   },
   {
@@ -103,7 +103,7 @@ const steps: Step[] = [
     what: "This round is on Google. Run the water heater ads again with everything we fixed the first time.",
     gerell: ["Put the reminder in: it expires 60 days after it lands", "Set a hard end date, because Google charges Leo's card once it runs out"],
     look: ["Cheaper leads than the first round", "Enough leads across both rounds to compare with Local Services"],
-    next: [{ label: "Then", text: "sit down together and decide." }],
+    next: [{ label: "When the $500 credit is used up", text: "sit down together and decide." }],
   },
 ];
 
