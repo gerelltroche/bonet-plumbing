@@ -13,8 +13,6 @@ interface Step {
   what: string;
   leo?: string[];
   gerell?: string[];
-  /** A phone call to make before anything else in this step. */
-  call?: { heading: string; number: string; hours: string; ask: string[]; after: string };
   look: string[];
   next: { label: string; text: string }[];
 }
@@ -22,43 +20,13 @@ interface Step {
 const steps: Step[] = [
   {
     spent: "$0",
-    when: "Before anything runs",
-    title: "Get the answers and test the phone",
-    what: "Ads only send people to Leo. This makes sure that when they show up, the page is true, the lead reaches him, and we can count it.",
-    leo: [
-      "Say how often same-day is realistic",
-      "Set prices for the three water heater options, installed",
-      "Work out what he keeps on a basic tank swap after the tank, parts and gas",
-      "Send photos of water heaters he's put in",
-    ],
-    gerell: ["Send a real test quote through the site", "Mark quote requests as a key event in Analytics", "Put Leo's prices and photos on the page and turn it on"],
-    look: ["The test quote reaches Leo's phone", "The test shows up in Analytics as one lead", "We know what Leo keeps per job. Every decision below uses that number."],
-    next: [{ label: "Open the accounts when", text: "the test quote reached Leo, Analytics counted it, and we know what he keeps per job." }],
-  },
-  {
-    spent: "$0",
-    when: "Same week",
-    title: "Call Google, then open the accounts",
+    when: "Once every prerequisite is done",
+    title: "Open the accounts",
     what: "Leo owns the accounts, Gerell runs them. Local Services paperwork starts as soon as the account is open, because Google checks license, insurance and background first and that can take a while.",
-    call: {
-      heading: "Gerell calls Google first",
-      number: "1-833-272-1444",
-      hours: "Google Local Services, Monday to Friday, 9 AM to 8 PM Eastern",
-      ask: [
-        "If Leo signs up through the $500 offer on your Local Services page, does his Local Services spending count toward the $500?",
-        "Can he use the $500 credit on Local Services Ads, or only on search ads?",
-        "If he runs both kinds of ads, does he still get the credit?",
-      ],
-      after: "Get the rep's name and ask for the answer by email. Leo shouldn't click either $500 offer until we have it. He only gets one.",
-    },
-    leo: ["Once we have Google's answer, open the account from the right $500 offer, with his card", "Add Gerell as an admin", "Send in license, insurance and ID for Local Services"],
+    leo: ["Open the account from the $500 offer Google told us to use, with his card", "Add Gerell as an admin", "Send in license, insurance and ID for Local Services"],
     gerell: ["Connect Analytics and turn on call reporting", "Build the water heater ads and leave them paused"],
-    look: ["The $500 offer shows under Promotions before the first dollar is spent. If it isn't there, spending won't count toward it.", "Clear answers from Google to all three questions"],
-    next: [
-      { label: "If Local Services spending earns the $500 credit", text: "do step 6 before step 3. The same money should bring in more leads there." },
-      { label: "If it doesn't, but running both keeps the $500 credit", text: "start Local Services Ads (step 6) as soon as Google approves Leo." },
-      { label: "If running both could lose the $500 credit, or Google isn't sure", text: "wait on Local Services Ads until the $500 is in the account." },
-    ],
+    look: ["The $500 offer shows under Promotions before the first dollar is spent. If it isn't there, spending won't count toward it."],
+    next: [{ label: "Start the ads when", text: "the offer shows in the account and a test lead has been counted." }],
   },
   {
     spent: "$150",
@@ -121,6 +89,47 @@ const steps: Step[] = [
   },
 ];
 
+const call = {
+  number: "1-833-272-1444",
+  ask: [
+    "If Leo signs up through the $500 offer on your Local Services page, does his Local Services spending count toward the $500?",
+    "Can he use the $500 credit on Local Services Ads, or only on search ads?",
+    "If he runs both kinds of ads, does he still get the credit?",
+  ],
+  answers: [
+    { label: "If Local Services spending earns the $500 credit", text: "do step 5 before step 2. The same money should bring in more leads there." },
+    { label: "If it doesn't, but running both keeps the $500 credit", text: "start Local Services Ads (step 5) as soon as Google approves Leo." },
+    { label: "If running both could lose the $500 credit, or Google isn't sure", text: "wait on Local Services Ads until the $500 is in the account." },
+  ],
+};
+
+const prerequisites = [
+  {
+    who: "Leo",
+    items: [
+      { do: "Say yes to the $1,000", why: "It's a test over a few months. He should be okay if it doesn't pay back." },
+      { do: "Say how often same-day is realistic", why: "The ads and pages say he often can." },
+      { do: "Set three water heater prices, installed", why: "Standard tank, longer-warranty tank, tankless." },
+      { do: "Work out what he keeps on a basic tank swap", why: "After the tank, parts and gas. Every decision below uses this number." },
+      { do: "Send photos of water heaters he's put in", why: "Before and after is best." },
+      { do: "Read the Spanish pages", why: "Fix anything that sounds off." },
+      { do: "Have his license, insurance and ID ready", why: "Google asks for them for Local Services." },
+    ],
+  },
+  {
+    who: "Gerell",
+    items: [
+      { do: "Send a real test quote through the site", why: "Leo confirms it reached him." },
+      { do: "Star quote requests as a key event in Analytics", why: "Calls and texts are already done." },
+      { do: "Put Leo's prices and photos on the water heater page", why: "Then turn the page on, so its form and tracking work." },
+    ],
+  },
+  {
+    who: "Together",
+    items: [{ do: "Decide who answers when Leo's on a job", why: "We pay for the lead whether or not anyone picks up." }],
+  },
+];
+
 const verdicts = [
   { test: "Less than half of what Leo keeps", act: "Put more into that one.", why: "It pays for itself and leaves money over." },
   { test: "More than half, but less than what he keeps", act: "Hold the budget where it is.", why: "It works, but barely. Fix the page, price or follow-up first." },
@@ -150,6 +159,54 @@ const verdicts = [
       </div>
     </header>
 
+    <section class="bg-white border-b border-border py-12 md:py-16">
+      <div class="max-w-5xl mx-auto px-4">
+        <h2 class="text-3xl md:text-4xl font-bold text-text">Prerequisites</h2>
+        <p class="text-text-secondary text-lg mt-3 max-w-2xl">All of this happens before we open an account or spend a dollar.</p>
+
+        <div class="mt-8 bg-primary-dark text-white rounded-xl p-5 md:p-8 md:grid md:grid-cols-2 md:gap-12">
+          <div>
+            <h3 class="font-bold text-lg font-body">First: Gerell calls Google</h3>
+            <a href={`tel:+${call.number.replace(/\D/g, "")}`} class="inline-block mt-1 text-3xl font-extrabold text-accent-light underline underline-offset-4 decoration-2 tabular-nums whitespace-nowrap">{call.number}</a>
+            <p class="text-sm text-white/85 mt-1.5">Google Local Services, Monday to Friday, 9 AM to 8 PM Eastern</p>
+            <p class="font-bold mt-5">Ask</p>
+            <ol class="mt-1.5 space-y-2 list-decimal pl-5">
+              {call.ask.map((q) => <li>{q}</li>)}
+            </ol>
+          </div>
+          <div class="mt-7 md:mt-0">
+            <p class="font-bold">What the answer changes</p>
+            <dl class="mt-1.5 space-y-3">
+              {call.answers.map((a) => (
+                <div><dt class="inline font-bold">{a.label}:</dt>{" "}<dd class="inline text-white/85">{a.text}</dd></div>
+              ))}
+            </dl>
+            <p class="mt-5 text-white/85">Get the rep's name and ask for the answer by email. Leo shouldn't click either $500 offer until we have it, because he only gets one.</p>
+          </div>
+        </div>
+
+        <div class="mt-10 grid gap-10 md:grid-cols-2 md:gap-12">
+          {[[prerequisites[0]], prerequisites.slice(1)].map((column) => (
+            <div class="space-y-10">
+              {column.map((p) => (
+                <div>
+                  <h3 class="font-bold text-text text-xl">{p.who}</h3>
+                  <ul class="mt-3 space-y-4">
+                    {p.items.map((x) => (
+                      <li class="flex gap-3">
+                        <span class="w-5 h-5 mt-0.5 border-2 border-accent rounded shrink-0" aria-hidden="true"></span>
+                        <span><span class="block font-bold text-text">{x.do}</span><span class="block text-text-secondary">{x.why}</span></span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
     <ol class="max-w-5xl mx-auto px-4">
       {steps.map((s, i) => (
         <li class="border-b border-border py-10 md:py-14 md:grid md:grid-cols-[9rem_minmax(0,1fr)] md:gap-10">
@@ -161,19 +218,6 @@ const verdicts = [
             <h2 class="text-2xl md:text-3xl font-bold text-text text-balance">{i + 1}. {s.title}</h2>
             <p class="font-semibold text-primary mt-1">{s.when}</p>
             <p class="text-text-secondary text-lg mt-3 max-w-2xl">{s.what}</p>
-
-            {s.call && (
-              <div class="mt-6 bg-primary-dark text-white rounded-xl p-5 md:p-6 max-w-2xl">
-                <h3 class="font-bold text-lg font-body">{s.call.heading}</h3>
-                <a href={`tel:+${s.call.number.replace(/\D/g, "")}`} class="inline-block mt-1 text-3xl font-extrabold text-accent-light underline underline-offset-4 decoration-2 tabular-nums">{s.call.number}</a>
-                <p class="text-sm text-white/85 mt-1.5">{s.call.hours}</p>
-                <p class="font-bold mt-5">Ask</p>
-                <ol class="mt-1.5 space-y-2 list-decimal pl-5">
-                  {s.call.ask.map((q) => <li>{q}</li>)}
-                </ol>
-                <p class="mt-5 text-white/85">{s.call.after}</p>
-              </div>
-            )}
 
             <div class="mt-6 bg-white border-l-4 border-accent px-5 py-5 max-w-2xl">
               <h3 class="font-bold text-text text-lg font-body">What we're looking for</h3>
