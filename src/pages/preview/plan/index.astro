@@ -22,7 +22,7 @@ const steps: Step[] = [
     spent: "$0",
     when: "Once every prerequisite is done",
     title: "Open the accounts",
-    what: "Leo owns the accounts, Gerell runs them. Local Services paperwork starts as soon as the account is open, because Google checks license, insurance and background first and that can take a while.",
+    what: "Leo owns the accounts, Gerell runs them. Local Services paperwork goes in the same day, because Google's checks average 3 to 4 weeks.",
     leo: ["Open the account from the $500 offer Google told us to use, with his card", "Add Gerell as an admin", "Send in license, insurance and ID for Local Services"],
     gerell: ["Connect Analytics and turn on call reporting", "Build the water heater ads and leave them paused"],
     look: ["The $500 offer shows under Promotions before the first dollar is spent. If it isn't there, spending won't count toward it."],
@@ -128,8 +128,8 @@ const prerequisites: { who: string; items: { do: string; why: string; link?: { h
     who: "Together",
     items: [
       { do: "Decide who answers when Leo's on a job", why: "We pay for the lead whether or not anyone picks up." },
-      { do: "Record a voicemail that says to text", why: "\"Text me and I'll call you right back.\"" },
-      { do: "Pick the hours the ads run", why: "Only when someone can answer." },
+      { do: "Record a voicemail that says to text", why: "Under 10 seconds. On Local Services, Google bills a missed call once the caller waits more than 20." },
+      { do: "Pick the hours the ads run", why: "Only when someone can answer. Local Services bills missed calls during these hours, so don't copy the 24/7 from Leo's Google profile." },
       { do: "Try the lead log with a made-up lead", why: "Then delete it, so the real count starts at zero.", link: { href: "/preview/lead-log/", text: "Open the lead log" } },
     ],
   },
@@ -167,7 +167,7 @@ const verdicts = [
     <section class="bg-white border-b border-border py-12 md:py-16">
       <div class="max-w-5xl mx-auto px-4">
         <h2 class="text-3xl md:text-4xl font-bold text-text">Prerequisites</h2>
-        <p class="text-text-secondary text-lg mt-3 max-w-2xl">All of this happens before we open an account or spend a dollar.</p>
+        <p class="text-text-secondary text-lg mt-3 max-w-2xl">All of this happens before we open an account or spend a dollar. The campaign, the Local Services profile and the scripts are already written in the <a href="/preview/launch/" class="font-bold text-primary underline underline-offset-4">launch kit</a>.</p>
 
         <div class="mt-8 bg-primary-dark text-white rounded-xl p-5 md:p-8 md:grid md:grid-cols-2 md:gap-12">
           <div>

@@ -1,0 +1,41 @@
+---
+// A block of text with a Copy button, for the launch kit (/preview/launch/).
+interface Props {
+  title: string;
+  /** Copied one per line. */
+  lines: string[];
+  note?: string;
+  lang?: string;
+  /** Show the lines run together instead of one per row. They still copy one per line. */
+  compact?: boolean;
+}
+const { title, lines, note, lang, compact = false } = Astro.props;
+---
+
+<div class="bg-background border border-border rounded-xl p-5 min-w-0" data-paste>
+  <div class="flex items-start justify-between gap-3">
+    <div><h4 class="font-bold text-text font-body">{title}</h4>{note && <p class="text-sm text-text-secondary">{note}</p>}</div>
+    <button type="button" data-copy={lines.join("\n")} aria-label={`Copy ${title}`} class="shrink-0 bg-white border border-border hover:border-primary/50 text-text text-sm font-bold px-4 py-2.5 rounded-lg cursor-pointer">Copy</button>
+  </div>
+  {compact ? (
+    <p class="mt-3 text-text-secondary leading-relaxed" lang={lang}>{lines.join(", ")}</p>
+  ) : (
+    <ul class="mt-3 space-y-1.5 text-text break-words" lang={lang}>{lines.map((x) => <li>{x}</li>)}</ul>
+  )}
+</div>
+
+<script>
+  document.addEventListener("click", async (e) => {
+    const b = (e.target as Element).closest<HTMLButtonElement>("[data-copy]");
+    if (!b) return;
+    let ok = false;
+    try { await navigator.clipboard.writeText(b.dataset.copy!); ok = true; } catch {}
+    if (!ok) {
+      // No clipboard access: select the text so it can be copied by hand.
+      const box = b.closest("[data-paste]")!.lastElementChild!;
+      getSelection()?.selectAllChildren(box);
+    }
+    b.textContent = ok ? "Copied" : "Selected";
+    setTimeout(() => (b.textContent = "Copy"), 2000);
+  });
+</script>

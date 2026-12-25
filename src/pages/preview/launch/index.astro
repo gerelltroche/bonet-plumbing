@@ -1,0 +1,263 @@
+---
+// Unlisted launch kit for the first ad test (see /preview/plan/): everything to
+// paste or say on the day Leo says yes. Same setup as the other /preview/
+// pages. The ad copy comes from src/data/ad-campaigns.ts, so edit it there.
+import Layout from "../../../layouts/Layout.astro";
+import Paste from "../../../components/ads/Paste.astro";
+import { getCampaign } from "../../../data/ad-campaigns";
+
+const wh = getCampaign("water-heater");
+
+const findings = [
+  { fact: "Google bills Local Services calls you miss.", detail: "Since October 1, a missed call counts as a paid lead if the caller waits more than 20 seconds during your listed hours. Voicemail counts too.", so: "Local Services hours have to match when Leo really answers. His Google profile says 24/7, so don't copy that over." },
+  { fact: "Local Services approval averages 3 to 4 weeks.", detail: "Google starts the clock when the documents are in.", so: "The paperwork goes in the day Leo says yes, before anything else." },
+  { fact: "January is the busiest month for water heaters.", detail: "National install data shows it 18% to 24% above a normal month.", so: "Every week we wait costs us part of the best season." },
+  { fact: "About half the homes in 32828 were built from 2000 to 2009.", detail: "Tanks last 8 to 12 years here, so most of those homes are due for a second or third one.", so: "Stay close to Avalon Park. That's where the right homes are." },
+  { fact: "Those same homes are turning 20.", detail: "Citizens asks for a 4-point inspection on homes over 20 years old, and the inspector writes down the water heater's age.", so: "\"Water heater flagged on a 4-point?\" is an ad line few plumbers will think of." },
+  { fact: "88% of Florida homes heat water with electricity.", detail: "Only about 10% use natural gas.", so: "Lead with a simple electric tank swap. Tankless often means bigger electrical or gas work, so it isn't in the first ads." },
+  { fact: "1 in 4 people in 32828 speak Spanish at home.", detail: "Most of them also speak English well. Next door in 32825, 48% of residents are Hispanic.", so: "Run Spanish from day one inside the same budget, and expect most leads in English." },
+  { fact: "Swapping a water heater here takes a permit.", detail: "Orange County requires one, even for a replacement.", so: "Put the permit in Leo's price and say so. A cheaper quote that skips it isn't the same job." },
+  { fact: "Almost half of home service calls come after hours.", detail: "46% in a study of about 150,000 calls.", so: "Evenings are worth covering, but only if someone picks up." },
+];
+
+const runOrder = [
+  { when: "The day Leo says yes", items: ["Have Google's answer on the $500 offer in hand", "Leo opens the account from the right offer, with his card, and adds Gerell as admin", "Leo sends in the Local Services documents", "Gerell puts Leo's prices and photos on the page"] },
+  { when: "The next day", items: ["Gerell pastes in the campaign below and leaves it paused", "Connect Analytics, then import the quote request as a conversion", "Turn on call reporting", "Turn on the landing pages"] },
+  { when: "Before you unpause", items: ["The $500 offer shows under Promotions", "A test call and a test quote both show up as leads", "Search the keywords in Google's ad preview tool, not in Google itself", "Leo has read the call script and saved the texts"] },
+  { when: "The first three days", items: ["Read the search terms every day and block the junk", "If there are almost no impressions, raise the click limit to $40", "Don't change anything else. Google needs about a week to settle."] },
+];
+
+const settings = [
+  ["Campaign type", "Search, one campaign", "One small budget learns faster than two."],
+  ["Name", "Water heaters - East Orlando", ""],
+  ["Networks", "Google Search only", "Turn off Search Partners and Display."],
+  ["Budget", "$25 a day", "Google can spend up to $50 on a busy day. It evens out over the month."],
+  ["End date", "22 days after the start", "That's about $550. Check on it once it passes $500."],
+  ["Bidding", "Maximize clicks, limit $30 a click", "There's no history yet for Google to learn from. Check local prices in Keyword Planner first."],
+  ["Locations", "32828, 32825, 32829, 32833", "About 37,000 owner-occupied homes. 32826 is left out because over half of it is rentals."],
+  ["Location option", "Presence only", "The default also shows ads to people who are just interested in Orlando."],
+  ["Hours", "Monday to Saturday, 7 AM to 7 PM", "Leo changes this to the hours he'll really answer."],
+  ["Languages", "Nothing to set", "Google removed this setting in September. It now matches the language of the ad."],
+  ["Broad match and AI Max", "Off", "They spend on searches we didn't pick."],
+  ["Auto-apply recommendations", "Off", "Google can change the campaign without asking."],
+  ["Counts as a lead", "Calls from the ad over 60 seconds, and quote requests", "Leave call taps and text taps as secondary, so one person isn't counted twice."],
+];
+
+const kwEn = ["[water heater replacement]", "[water heater replacement near me]", "[water heater installation near me]", "[replace water heater]", "[hot water heater replacement]", "[water heater leaking]", "[water heater leaking from bottom]", "[emergency water heater replacement]", "[same day water heater replacement]", "[electric water heater replacement]", "\"water heater replacement orlando\"", "\"water heater installation orlando\"", "\"plumber to replace water heater\"", "\"4 point inspection water heater\""];
+const kwEs = ["[cambiar calentador de agua]", "[cambio de calentador de agua]", "[instalar calentador de agua]", "[calentador de agua roto]", "[calentador de agua goteando]", "\"instalación de calentador de agua\"", "\"plomero calentador de agua\"", "\"reemplazo de calentador de agua\""];
+const negatives = ["how to", "diy", "do it yourself", "youtube", "video", "reddit", "forum", "diagram", "manual", "pdf", "troubleshooting", "reset", "reset button", "parts", "element", "elements", "thermostat", "thermocouple", "anode", "dip tube", "pilot light", "jobs", "job", "hiring", "salary", "apprentice", "school", "course", "license exam", "home depot", "lowes", "costco", "walmart", "amazon", "for sale", "used", "rental", "rent to own", "wholesale", "supply", "rv", "camper", "boat", "pool", "solar", "boiler", "commercial", "recall", "lawsuit", "serial number", "model number", "kissimmee", "sanford", "tampa", "miami", "jacksonville", "daytona", "melbourne", "trabajo", "trabajos", "empleo", "empleos", "cómo", "como reparar", "partes", "repuestos", "usado", "resistencia", "termostato", "alquiler"];
+
+const callouts = ["Permit included", "Old heater hauled away", "Price before we start", "Owner does the work", "Free estimates", "Hablamos español"];
+const sitelinks = [
+  ["Get a quote", "Send a photo, get a price", "/quote/"],
+  ["Avalon Park homes", "Built in the early 2000s?", "/avalon-park-plumber/"],
+  ["Water heater services", "Repair, replace or tankless", "/water-heater-services/"],
+  ["En español", "Hable directo con Leo", "/es/lp/water-heater/"],
+];
+for (const c of callouts) if (c.length > 25) throw new Error(`Callout too long: ${c}`);
+for (const [a, b] of sitelinks) if (a.length > 25 || b.length > 35) throw new Error(`Sitelink too long: ${a}`);
+
+const bio = "Bonet Plumbing is owner-operated by Leo Bonet, a licensed plumber (CFC1434246) serving Avalon Park, Waterford Lakes and East Orlando. Leo answers the phone, gives you the price before he starts, and does the work himself. Water heater replacement, leaks, repiping, sewer lines and drains. Licensed, insured and BBB accredited. Hablamos español.";
+
+const lsa = [
+  ["Business name", "Bonet Plumbing LLC", "It has to match his license, insurance and Google profile."],
+  ["Service area", "32828, 32825, 32829, 32833", "Start tight. Add ZIP codes if leads are slow."],
+  ["Hours", "Only when Leo will answer", "Missed calls in these hours cost money."],
+  ["Services on", "Water heaters, leaks, repiping, sewer lines, drains", "Turn drains off if the lead log shows they don't pay."],
+  ["Services off", "Anything Leo doesn't want to drive to", "He pays for the lead even if he says no."],
+  ["Ways to contact", "Calls and messages", "Google favors profiles with both, and messages usually cost less."],
+  ["Bidding", "Maximize leads", "Google says this usually brings more leads."],
+  ["Budget", "About $110 a week", ""],
+];
+const docs = ["State plumbing license, CFC1434246", "Insurance certificate, good for at least 14 more days, with the policy number showing", "Leo's government photo ID", "Business registration: EIN, Florida registration or D-U-N-S number", "Leo's details for the background check"];
+const photos = ["Leo in uniform, facing the camera", "The truck with the logo", "A new water heater he installed", "Before and after of the same heater", "Leo working, with tools in hand"];
+
+const callScript = [
+  ["Pick up", "\"Bonet Plumbing, this is Leo.\""],
+  ["Find out", "\"What's going on with it? Is it leaking right now?\" If it is: \"Turn off the breaker for the water heater, then the cold water valve on top of it.\" If it's gas, turn the gas control to off instead of the breaker. If they smell gas, they should leave and call the gas company or 911."],
+  ["Size it up", "\"How old is it, and is it in the garage? If you text me a photo of the label, I can get you a price faster.\""],
+  ["Book it", "\"I can be there at 2 today or 9 tomorrow. Which works?\""],
+  ["Before hanging up", "\"How did you find me?\" Then put it in the lead log."],
+];
+
+const texts = [
+  { name: "Missed call", when: "Right away", en: "Hey, this is Leo with Bonet Plumbing. Sorry I missed you, I'm on a job. What's going on? If it's a water heater, text me a photo of it and I'll get you a price.", es: "Hola, soy Leo de Bonet Plumbing. Disculpe que no contesté, estoy en un trabajo. ¿Qué le pasó? Si es el calentador, mándeme una foto y le doy un precio." },
+  { name: "Booked", when: "As soon as they pick a time", en: "You're all set for [day] at [time]. I'll text you when I'm on my way. If anything changes, just text me here. Leo", es: "Listo, quedamos para el [día] a las [hora]. Le escribo cuando vaya en camino. Si algo cambia, escríbame por aquí. Leo" },
+  { name: "Quote follow-up", when: "The next morning, once", en: "Hi [name], it's Leo from Bonet Plumbing. Any questions about the water heater options I sent? I have [day] open if you want to get it done.", es: "Hola [nombre], soy Leo de Bonet Plumbing. ¿Tiene alguna pregunta sobre las opciones del calentador? Tengo libre el [día] si quiere hacerlo." },
+  { name: "Review ask", when: "Same day, after the job", en: "Thanks for having me out today, [name]. If you have a minute, a Google review really helps my business: [review link]. And if anything isn't right, text me and I'll take care of it.", es: "Gracias por recibirme hoy, [nombre]. Si tiene un minuto, una reseña en Google ayuda mucho a mi negocio: [enlace]. Y si algo no quedó bien, escríbame y lo resuelvo." },
+];
+
+const sources = [
+  ["Google: how Local Services leads are charged", "https://support.google.com/localservices/answer/7195435"],
+  ["Google: screening requirements and timing", "https://support.google.com/localservices/answer/12174778"],
+  ["Google: how Local Services ads rank", "https://support.google.com/localservices/answer/7527305"],
+  ["Google: language targeting change", "https://developers.google.com/ads/blog/posts/2026/08/google-ads-language-targeting-changes"],
+  ["Google: location options", "https://support.google.com/google-ads/answer/1722038"],
+  ["Google: daily budgets", "https://support.google.com/google-ads/answer/6385083"],
+  ["Google: asking for reviews", "https://support.google.com/business/answer/3474122"],
+  ["ServiceTitan: water heater season", "https://www.servicetitan.com/toolbox/state-of-the-trades/trends/residential-water-heater-replacement-seasonal-trends"],
+  ["EIA: Florida water heating", "https://www.eia.gov/consumption/residential/data/2020/state/pdf/State%20Water%20Heating.pdf"],
+  ["City-Data: 32828", "https://www.city-data.com/zips/32828.html"],
+  ["City-Data: 32825", "https://www.city-data.com/zips/32825.html"],
+  ["Orange County: do I need a permit", "https://www.orangecountyfl.net/permitslicenses/doineedapermit.aspx"],
+  ["Loggerhead: 4-point inspections", "https://loggerhead.insurance/blog/what-is-a-4-point-inspection-florida/"],
+  ["Plumber magazine: after-hours calls", "https://www.plumbermag.com/online_exclusives/2026/11/data-shows-nearly-half-of-home-service-calls-come-after-hours"],
+];
+
+const h2 = "text-3xl md:text-4xl font-bold text-text text-balance";
+const h3 = "text-xl font-bold text-text mt-10 mb-3";
+const wrap = "max-w-5xl mx-auto px-4 py-12 md:py-16";
+const sections = [["findings", "What we found"], ["order", "Run order"], ["search", "Search campaign"], ["local", "Local Services"], ["words", "Calls and texts"]];
+---
+
+<Layout title="Launch kit | Bonet Plumbing" description="Launch kit for the Bonet Plumbing ad test." noindex={true} tracked={false} alternateLinks={false} hideCtaBar={true}>
+  <main id="main" class="bg-background">
+    <header class="bg-primary-dark text-white">
+      <div class="max-w-5xl mx-auto px-4 py-10 md:py-14">
+        <h1 class="text-4xl md:text-5xl font-extrabold text-balance">Launch kit</h1>
+        <p class="text-white/85 text-lg mt-4 max-w-2xl">Everything to paste, send in or say once Leo says yes. It's built around East Orlando homes, not a generic plumbing campaign.</p>
+        <nav aria-label="On this page" class="flex flex-wrap gap-x-6 gap-y-2 mt-6 font-semibold">
+          {sections.map(([id, n]) => <a href={`#${id}`} class="underline underline-offset-4 decoration-accent hover:text-accent-light">{n}</a>)}
+          <a href="/preview/plan/" class="underline underline-offset-4 decoration-accent hover:text-accent-light">Back to the plan</a>
+        </nav>
+      </div>
+    </header>
+
+    <section id="findings" class="scroll-mt-4 bg-white border-b border-border">
+      <div class={wrap}>
+        <h2 class={h2}>What we found, and what it changes</h2>
+        <dl class="mt-8 divide-y divide-border border-y border-border">
+          {findings.map((f) => (
+            <div class="py-5 md:grid md:grid-cols-2 md:gap-10">
+              <dt><span class="block font-bold text-text text-lg">{f.fact}</span><span class="block text-text-secondary mt-1">{f.detail}</span></dt>
+              <dd class="mt-3 md:mt-0 text-text border-l-4 border-accent pl-4 self-start">{f.so}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    </section>
+
+    <section id="order" class="scroll-mt-4 border-b border-border">
+      <div class={wrap}>
+        <h2 class={h2}>Run order</h2>
+        <ol class="mt-8 grid md:grid-cols-2 gap-x-12 gap-y-10">
+          {runOrder.map((r, i) => (
+            <li>
+              <h3 class="text-xl font-bold text-text">{i + 1}. {r.when}</h3>
+              <ul class="mt-3 space-y-2.5">
+                {r.items.map((x) => <li class="flex gap-3"><span class="w-5 h-5 mt-0.5 border-2 border-accent rounded shrink-0" aria-hidden="true"></span><span class="text-text">{x}</span></li>)}
+              </ul>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+
+    <section id="search" class="scroll-mt-4 bg-white border-b border-border">
+      <div class={wrap}>
+        <h2 class={h2}>Search campaign</h2>
+        <h3 class={h3}>Settings</h3>
+        <dl class="divide-y divide-border border-y border-border">
+          {settings.map(([k, v, why]) => (
+            <div class="py-3.5 md:grid md:grid-cols-[13rem_minmax(0,1fr)] md:gap-8">
+              <dt class="text-text-secondary">{k}</dt>
+              <dd><span class="block font-bold text-text">{v}</span>{why && <span class="block text-text-secondary">{why}</span>}</dd>
+            </div>
+          ))}
+        </dl>
+
+        <h3 class={h3}>Keywords</h3>
+        <p class="text-text-secondary mb-4 max-w-2xl">Two ad groups, one per language. Brackets and quotes tell Google to stay close to the exact search, so keep them.</p>
+        <div class="grid md:grid-cols-2 gap-4">
+          <Paste title="English" lines={kwEn} />
+          <Paste title="Spanish" lines={kwEs} lang="es" />
+        </div>
+        <h3 class={h3}>Searches to block</h3>
+        <p class="text-text-secondary mb-4 max-w-2xl">Add these as negative keywords for the whole campaign. The cities are places Leo won't drive to for a tank.</p>
+        <Paste title="Negative keywords" lines={negatives} compact />
+
+        <h3 class={h3}>Ads</h3>
+        <p class="text-text-secondary mb-4 max-w-2xl">Pin "Price agreed before we start" to position 2, and leave the rest for Google to mix.</p>
+        <div class="grid md:grid-cols-2 gap-4">
+          <Paste title="English headlines" lines={wh.en.ad.headlines} />
+          <Paste title="Spanish headlines" lines={wh.es.ad.headlines} lang="es" />
+          <Paste title="English descriptions" lines={wh.en.ad.descriptions} />
+          <Paste title="Spanish descriptions" lines={wh.es.ad.descriptions} lang="es" />
+          <Paste title="English page" lines={["https://bonetplumbing.com/lp/water-heater/"]} />
+          <Paste title="Spanish page" lines={["https://bonetplumbing.com/es/lp/water-heater/"]} />
+        </div>
+        <h3 class={h3}>Extras under the ad</h3>
+        <div class="grid md:grid-cols-2 gap-4">
+          <Paste title="Callouts" lines={callouts} />
+          <div class="border border-border rounded-xl p-5">
+            <h4 class="font-bold text-text font-body">Links</h4>
+            <ul class="mt-2 space-y-2.5">
+              {sitelinks.map(([a, b, u]) => <li><span class="font-bold text-text">{a}</span><span class="block text-sm text-text-secondary">{b} · {u}</span></li>)}
+            </ul>
+            <p class="mt-4 text-text-secondary">Also add the phone number, Leo's Google profile and two job photos.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="local" class="scroll-mt-4 border-b border-border">
+      <div class={wrap}>
+        <h2 class={h2}>Local Services profile</h2>
+        <div class="mt-8 grid md:grid-cols-2 gap-10 md:gap-14">
+          <div>
+            <h3 class="text-xl font-bold text-text mb-3">Send in first</h3>
+            <ul class="space-y-2.5">{docs.map((x) => <li class="flex gap-3"><span class="w-5 h-5 mt-0.5 border-2 border-accent rounded shrink-0" aria-hidden="true"></span><span class="text-text">{x}</span></li>)}</ul>
+            <p class="text-text-secondary mt-4">Leo should set this up himself, because Google checks that the person signing up belongs to the business.</p>
+          </div>
+          <div>
+            <h3 class="text-xl font-bold text-text mb-3">Photos to take</h3>
+            <ul class="space-y-2.5">{photos.map((x) => <li class="flex gap-3"><span class="w-5 h-5 mt-0.5 border-2 border-accent rounded shrink-0" aria-hidden="true"></span><span class="text-text">{x}</span></li>)}</ul>
+            <p class="text-text-secondary mt-4">Sharp and well lit, with no phone number or street address showing. Google rejects those.</p>
+          </div>
+        </div>
+        <h3 class={h3}>Settings</h3>
+        <dl class="divide-y divide-border border-y border-border">
+          {lsa.map(([k, v, why]) => (
+            <div class="py-3.5 md:grid md:grid-cols-[13rem_minmax(0,1fr)] md:gap-8">
+              <dt class="text-text-secondary">{k}</dt>
+              <dd><span class="block font-bold text-text">{v}</span>{why && <span class="block text-text-secondary">{why}</span>}</dd>
+            </div>
+          ))}
+        </dl>
+        <div class="mt-8"><Paste title="About the business" lines={[bio]} /></div>
+      </div>
+    </section>
+
+    <section id="words" class="scroll-mt-4 bg-white border-b border-border">
+      <div class={wrap}>
+        <h2 class={h2}>Calls and texts</h2>
+        <h3 class={h3}>When the phone rings</h3>
+        <dl class="divide-y divide-border border-y border-border">
+          {callScript.map(([k, v]) => (
+            <div class="py-3.5 md:grid md:grid-cols-[13rem_minmax(0,1fr)] md:gap-8"><dt class="font-bold text-text">{k}</dt><dd class="text-text">{v}</dd></div>
+          ))}
+        </dl>
+        <h3 class={h3}>Voicemail</h3>
+        <p class="text-text-secondary mb-4 max-w-2xl">Keep it under 10 seconds. On Local Services, a caller who stays on for more than 20 seconds is billed.</p>
+        <Paste title="Greeting" lines={["This is Leo with Bonet Plumbing. Text me at this number and I'll get right back to you. Mándeme un texto y le contesto enseguida."]} />
+        <h3 class={h3}>Texts to save on Leo's phone</h3>
+        <div class="grid md:grid-cols-2 gap-4">
+          {texts.map((x) => (<>
+            <Paste title={x.name} note={x.when} lines={[x.en]} />
+            <Paste title={`${x.name}, Spanish`} note={x.when} lines={[x.es]} lang="es" />
+          </>))}
+        </div>
+        <p class="text-text-secondary mt-6 max-w-2xl">Leo sends these by hand, only to people who contacted him, and stops if they ask. Ask every customer for a review, not just the happy ones, and never offer anything for it. Google bans that.</p>
+      </div>
+    </section>
+
+    <section>
+      <div class={wrap}>
+        <h2 class="text-2xl font-bold text-text">What we still don't know</h2>
+        <p class="text-text-secondary mt-3 max-w-2xl">How many people search for this in these four ZIP codes, and what a click costs here. Keyword Planner shows both once the Ads account is open. The season and after-hours numbers are national.</p>
+        <h2 class="text-2xl font-bold text-text mt-10">Sources</h2>
+        <ul class="mt-3 grid sm:grid-cols-2 gap-x-10 gap-y-1.5">{sources.map(([n, u]) => <li><a href={u} class="text-primary underline underline-offset-4" rel="noopener">{n}</a></li>)}</ul>
+      </div>
+    </section>
+  </main>
+</Layout>

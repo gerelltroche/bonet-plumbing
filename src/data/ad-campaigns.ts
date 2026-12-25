@@ -59,7 +59,7 @@ export const CAMPAIGNS: Campaign[] = [
     en: {
       ad: {
         path: ["water-heaters", "avalon-park"],
-        searches: ["water heater replacement near me", "water heater leaking", "tankless water heater install orlando"],
+        searches: ["water heater replacement near me", "water heater leaking", "4 point inspection water heater"],
         headlines: [
           "Water heater out? Call Leo",
           "Often replaced the same day",
@@ -71,9 +71,9 @@ export const CAMPAIGNS: Campaign[] = [
           "5.0 stars on Google",
           "Talk directly to the owner",
           "Licensed & insured plumber",
-          "Old water heater hauled away",
+          "Permit and haul-away included",
           "Free estimates",
-          "Rinnai, Navien & Rheem",
+          "Flagged on a 4-point?",
           "Serving East Orlando",
           "Hablamos español",
         ],
@@ -124,7 +124,7 @@ export const CAMPAIGNS: Campaign[] = [
     es: {
       ad: {
         path: ["calentadores", "avalon-park"],
-        searches: ["plomero cerca de mí", "calentador de agua roto", "cambiar calentador de agua orlando"],
+        searches: ["cambiar calentador de agua", "calentador de agua roto", "instalar calentador de agua"],
         headlines: [
           "¿Se dañó el calentador?",
           "Muchas veces, el mismo día",
