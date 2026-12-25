@@ -50,6 +50,14 @@ const doubts = [
   ["\"I'll lose people.\"", "You'll lose some who only want the cheapest. At the $1,194 Orlando average, an ad job loses you about $145 once your time counts. Let somebody else have those."],
   ["\"What if I could've gotten more?\"", "That's what the second and third options are for. They pick up, you don't have to push."],
 ];
+// Wisetack's posted fee, on whatever the customer finances.
+const FEE = 0.039;
+const financing = [
+  { head: "They get a monthly payment", body: "Say a customer gets 18% over 24 months. The $1,595 tank is about $80 a month. The rate and terms depend on their credit, and rates run from 0% to 35.9%." },
+  { head: "You get paid in full", body: "The lender pays you 1 to 3 business days after the job is done and the customer confirms it. The customer owes the lender, not you." },
+  { head: "It costs you 3.9%", body: "Only on jobs that get financed. No sign-up or monthly fee. That's about $62 on the $1,595 tank and $156 on tankless. Skip the long 0% offers, because the fee can go up to 9.9%." },
+  { head: "You'll need three things", body: "A federal EIN, the owner's information and a business bank account. They don't run your personal credit. Approval can take about a week, so apply before the ads start." },
+];
 const addons = [
   ["Attic, second floor or tight spot", "+$200"],
   ["After 8 PM", "+$150"],
@@ -63,12 +71,14 @@ const sheet = {
     title: "Your water heater options", sub: "One price for each, installed. You pick.", warranty: "Manufacturer warranty:", ask: "Ask Leo", from: "From",
     incTitle: "Every option includes", inc: ["The heater, installation and testing", "County permit", "Drain pan and expansion tank, where code calls for them", "Hauling away the old heater"],
     moreTitle: "What could change the price", more: "Attic or second-floor access, new wiring, a bigger gas line, or moving the heater. Leo tells you the cost before any work starts.",
+    fin: "Want to pay monthly? Ask Leo for the link. You can see your options without affecting your credit score. Subject to credit approval.",
     foot: "Leo Bonet, owner · License CFC1434246 · Licensed & insured", date: "Quoted",
   },
   es: {
     title: "Sus opciones de calentador", sub: "Un precio para cada uno, ya instalado. Usted escoge.", warranty: "Garantía del fabricante:", ask: "Pregúntele a Leo", from: "Desde",
     incTitle: "Todas las opciones incluyen", inc: ["El calentador, la instalación y la prueba", "Permiso del condado", "Bandeja y tanque de expansión, si el código los exige", "Llevarnos el calentador viejo"],
     moreTitle: "Qué podría cambiar el precio", more: "Acceso por el ático o segundo piso, cableado nuevo, una línea de gas más grande, o mover el calentador. Leo le dice el costo antes de empezar.",
+    fin: "¿Prefiere pagar por mes? Pídale el enlace a Leo. Puede ver sus opciones sin afectar su crédito. Sujeto a aprobación de crédito.",
     foot: "Leo Bonet, dueño · Licencia CFC1434246 · Con licencia y seguro", date: "Cotizado",
   },
 };
@@ -154,6 +164,7 @@ const button = "inline-flex items-center justify-center border border-border bg-
                 <p class="text-sm text-text-secondary" >Before your time and ads</p>
                 <p class="flex justify-between items-baseline gap-3 mt-3"><span class="font-bold text-text">Left over</span><span class="text-xl font-extrabold text-primary-dark tabular-nums" data-left>–</span></p>
                 <p class="text-sm text-text-secondary mt-1" data-limit></p>
+                <p class="text-sm text-text mt-3" data-financed></p>
               </div>
             </fieldset>
           ))}
@@ -171,6 +182,23 @@ const button = "inline-flex items-center justify-center border border-border bg-
         </dl>
       </section>
 
+      <section id="financing" class="scroll-mt-4 bg-white border-t border-border">
+        <div class="max-w-5xl mx-auto px-4 py-10 md:py-14">
+          <h2 class="text-3xl font-bold text-text text-balance">When they can't pay it all at once</h2>
+          <p class="text-text-secondary text-lg mt-2 max-w-2xl">Half of US adults couldn't cover a $2,000 surprise from savings. Offer financing and those people can still say yes. <a href="https://www.wisetack.com/merchants/home-services" rel="noopener" class="font-bold text-primary underline underline-offset-4">Wisetack</a> is the one to try first, because it only costs you when somebody uses it.</p>
+          <dl class="mt-7 grid md:grid-cols-2 gap-x-12 gap-y-7">
+            {financing.map((x) => <div><dt class="text-xl font-bold text-text">{x.head}</dt><dd class="text-text-secondary mt-1.5">{x.body}</dd></div>)}
+          </dl>
+          <p class="mt-8 text-text text-lg max-w-2xl"><span class="font-bold">What to say:</span> "You can pay all at once or monthly. Want me to text you the link? Checking your options doesn't affect your credit score."</p>
+          <ul class="mt-4 list-disc pl-5 space-y-1.5 text-text-secondary max-w-2xl">
+            <li>Say it to everybody, right after you show the three prices. Don't guess who needs it.</li>
+            <li>Same price either way. Don't add the fee on for people who finance.</li>
+            <li>Let the lender's link show the monthly payment. If an ad gives one, the law makes it list the rate and full terms too.</li>
+            <li>Not everybody gets approved. The standard tank is still there for them.</li>
+          </ul>
+        </div>
+      </section>
+
       <section class="bg-white border-y border-border">
         <div class="max-w-5xl mx-auto px-4 py-10 md:py-14 md:grid md:grid-cols-2 md:gap-14">
           <div>
@@ -178,7 +206,8 @@ const button = "inline-flex items-center justify-center border border-border bg-
             <ol class="mt-4 list-decimal pl-5 space-y-2 text-text text-lg">
               <li>Look at the heater and the connections first.</li>
               <li>Say if anything will add to the price, and how much.</li>
-              <li>Show all three options. Then stop talking and let them pick.</li>
+              <li>Show all three options, and say they can pay monthly once you're set up for it.</li>
+              <li>Then stop talking and let them pick.</li>
             </ol>
           </div>
           <div class="mt-10 md:mt-0">
@@ -200,6 +229,7 @@ const button = "inline-flex items-center justify-center border border-border bg-
           <button type="button" id="lang" class={button}>Español</button>
           <button type="button" id="print" class={button}>Print or save as PDF</button>
         </div>
+        <label class="mt-4 flex items-start gap-3 text-text max-w-2xl cursor-pointer"><input type="checkbox" id="fin" class="mt-1 w-5 h-5 shrink-0 accent-primary" /><span>Show the monthly payment note. <span class="text-text-secondary">Turn this on after the lender approves you.</span></span></label>
       </div>
     </div>
 
@@ -235,6 +265,7 @@ const button = "inline-flex items-center justify-center border border-border bg-
                 <p class="mt-1.5 text-text-secondary">{s.more}</p>
               </div>
             </div>
+            <p class="mt-7 border-l-4 border-accent pl-4 text-lg text-text" data-fin hidden>{s.fin}</p>
             <p class="mt-7 pt-4 border-t border-border text-sm text-text-secondary">{s.foot} · {s.date} <span data-date={lang}></span></p>
           </article>
         );
@@ -255,7 +286,9 @@ const button = "inline-flex items-center justify-center border border-border bg-
   }
 </style>
 
+<script define:vars={{ FEE }}>window.financingFee = FEE;</script>
 <script>
+  const FEE = (window as unknown as { financingFee: number }).financingFee;
   const KEY = "bonet-water-heater-prices-2";
   const KEYS = ["price", "unit", "parts", "other", "time", "ads", "warranty"];
   const $ = (id: string) => document.getElementById(id) as HTMLElement;
@@ -280,6 +313,8 @@ const button = "inline-flex items-center justify-center border border-border bg-
       const l = b.querySelector<HTMLElement>("[data-left]")!;
       l.textContent = k === null ? "–" : money(left(b)!);
       l.classList.toggle("text-red-700", k !== null && left(b)! < 0);
+      const fee = (p ?? 0) * FEE;
+      b.querySelector("[data-financed]")!.textContent = k === null || !p ? "" : `If they finance: the fee is ${money(fee)}, so ${money(left(b)! - fee)} left over.`;
       for (const el of document.querySelectorAll<HTMLElement>(`[data-p="${i}"]`)) el.textContent = p ? `${el.dataset.from ? `${el.dataset.from} ` : ""}${money(p)}` : el.dataset.ask!;
       for (const el of document.querySelectorAll<HTMLElement>(`[data-w="${i}"]`)) {
         el.hidden = !w;
@@ -307,6 +342,12 @@ const button = "inline-flex items-center justify-center border border-border bg-
     $("status").textContent = "Back to the starting prices.";
     render();
   };
+
+  const fin = $("fin") as HTMLInputElement;
+  const showFin = () => document.querySelectorAll<HTMLElement>("[data-fin]").forEach((el) => (el.hidden = !fin.checked));
+  try { fin.checked = localStorage.getItem("bonet-financing") === "1"; } catch {}
+  fin.onchange = () => { showFin(); try { localStorage.setItem("bonet-financing", fin.checked ? "1" : "0"); } catch {} };
+  showFin();
 
   $("lang").onclick = () => {
     const sheets = [...document.querySelectorAll<HTMLElement>("[data-sheet]")];

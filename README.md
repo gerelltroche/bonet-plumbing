@@ -77,7 +77,8 @@ landing page for each campaign, in both languages. The pages are at
 `/lp/<slug>/`; `/preview/ads/` shows Leo each ad next to its page. All are
 noindexed and unlinked. While `ADS_LIVE` is `false` they load no analytics and
 their forms don't send. Before launch, set it to `true`, and fill in the water
-heater prices or that section stays hidden.
+heater prices or that section stays hidden. Set `FINANCING_READY` to `true` only
+after a lender approves Leo; it adds the "Can I pay monthly?" answer.
 
 **Reviews.** `src/data/reviews.json` is the only source of review data; the
 Reviews section, the form rating line and the JSON-LD all read it through

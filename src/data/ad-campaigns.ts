@@ -9,6 +9,12 @@ import type { Locale } from "../i18n";
 
 export const ADS_LIVE = false;
 
+// Set to true once a lender has approved Leo to offer financing. Until then the
+// live landing pages say nothing about it (the preview shows where it goes).
+// Keep it to "financing available": naming a payment amount, a number of
+// payments or a down payment means also giving the APR and full terms (Reg Z, 12 CFR 1026.24(d)).
+export const FINANCING_READY = false;
+
 export interface PriceOption {
   name: string;
   detail: string;
@@ -48,6 +54,8 @@ export interface Campaign {
   service: string;
   /** Author of the review to show first on this page (see REVIEW_EXCERPTS). */
   leadReview?: string;
+  /** Adds the financing question to this page. For jobs big enough to finance. */
+  financing?: boolean;
   en: { ad: Ad; page: Landing };
   es: { ad: Ad; page: Landing };
 }
@@ -56,6 +64,7 @@ export const CAMPAIGNS: Campaign[] = [
   {
     slug: "water-heater",
     service: "water-heater",
+    financing: true,
     en: {
       ad: {
         path: ["water-heaters", "avalon-park"],
@@ -296,6 +305,7 @@ export const CAMPAIGNS: Campaign[] = [
   {
     slug: "repiping",
     service: "repiping",
+    financing: true,
     en: {
       ad: {
         path: ["repiping", "east-orlando"],
@@ -449,6 +459,7 @@ export function getCampaign(slug: string): Campaign {
 /** Labels on the landing pages that aren't specific to one campaign. */
 export const LP_STRINGS: Record<Locale, {
   preview: string; previewSent: string; leoPrice: string; faq: string; call: string; reviews: string;
+  financing: { q: string; a: string };
 }> = {
   en: {
     preview: "Preview only. The form doesn't send.",
@@ -457,6 +468,7 @@ export const LP_STRINGS: Record<Locale, {
     faq: "Common questions",
     call: "Call Leo:",
     reviews: "What customers say",
+    financing: { q: "Can I pay monthly?", a: "Yes, if you're approved. You apply on your phone with our financing partner, and seeing your options doesn't affect your credit score. The lender sets the rate and terms." },
   },
   es: {
     preview: "Vista previa. El formulario no envía nada.",
@@ -465,5 +477,6 @@ export const LP_STRINGS: Record<Locale, {
     faq: "Preguntas frecuentes",
     call: "Llame a Leo:",
     reviews: "Lo que dicen los clientes",
+    financing: { q: "¿Puedo pagar por mes?", a: "Sí, si lo aprueban. Usted aplica desde su teléfono con la financiera, y ver sus opciones no afecta su crédito. La financiera decide el interés y los plazos." },
   },
 };
