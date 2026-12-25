@@ -1,6 +1,7 @@
 ---
-// Unlisted water heater price sheet for Leo. He fills in his prices and costs
-// (kept in this browser only), and shows or prints the customer half. Same
+// Unlisted water heater price sheet for Leo. It opens with researched starting
+// prices (`start` below, December 2026). His changes are kept in this browser
+// only, and he shows or prints the customer half. Same
 // setup as the other /preview/ pages. The three options match the ones on the
 // water heater ad page (src/data/ad-campaigns.ts).
 import Layout from "../../../layouts/Layout.astro";
@@ -11,19 +12,63 @@ import { FIELD_CLASS as field } from "../../../lib/quote-form";
 const c = getCampaign("water-heater");
 const en = c.en.page.options!.items;
 const es = c.es.page.options!.items;
-const costs = [["price", "Your price"], ["unit", "The heater"], ["parts", "Parts and permit"], ["other", "Helper, gas, other"]];
+const costs = [["price", "Price"], ["unit", "The heater, with tax"], ["parts", "Parts and permit"], ["other", "Gas and dump fee"], ["time", "Your time"], ["ads", "Ads to book it"]];
+// Heater: Home Depot prices plus 6.5% tax (12-year 50 gallon and tankless are
+// estimates). Permit is Orange County's $39. Other parts, gas and Leo's time
+// ($75 an hour, 4 hours for a tank and 8 for tankless) are estimates.
+const start = [
+  { price: "1595", unit: "615", parts: "175", other: "50", time: "300", ads: "200", warranty: "6" },
+  { price: "1895", unit: "850", parts: "175", other: "50", time: "300", ads: "200", warranty: "12" },
+  { price: "3995", unit: "1500", parts: "450", other: "100", time: "600", ads: "200", warranty: "15" },
+];
+const why = [
+  "A 6-year tank. Just under Brodway's $1,649 for the same kind of heater, permit included.",
+  "A 12-year tank. Just under Brodway's $1,949, and it leaves you more than the basic one.",
+  "For homes that already have gas. This is a starting price, so look at the job first.",
+];
+
+const market = [
+  ["Brodway Plumbing, Orlando", "6-year tank", "$1,649", "https://brodwayplumbing.com/water-heater-installation-orlando/"],
+  ["Brodway Plumbing, Orlando", "12-year tank", "$1,949", "https://brodwayplumbing.com/water-heater-installation-orlando/"],
+  ["Choice Plumbing, Orlando", "Tank, permit extra", "$2,200 to $3,500", "https://choiceplumbingorlando.com/water-heaters"],
+  ["All Cool Heat, Apopka", "50 gallon electric tank", "$1,100 to $1,800", "https://www.certifiedquality.org/orlando-water-heater-repair-or-replacements"],
+  ["Home Depot, national", "Tank, with permit and code work", "$1,600 to $2,400", "https://waterheaterreplacecost.com/home-depot-water-heater-replacement-cost"],
+  ["Angi, Orlando average", "Any water heater", "$1,194", "https://www.angi.com/articles/how-much-does-water-heater-installation-cost/fl/orlando"],
+  ["Brodway Plumbing, Orlando", "Tankless, gas", "$3,449 to $4,749", "https://brodwayplumbing.com/tankless-water-heater-installation/"],
+  ["Choice Plumbing, Orlando", "Tankless", "$3,000 to $5,300", "https://choiceplumbingorlando.com/coupons"],
+];
+
+const reasons = [
+  { head: "Your competition already posts theirs", body: "Brodway puts its water heater prices right on its website. People see that number before they call you. If you say \"it depends,\" they already have somebody else's price in their head." },
+  { head: "They haggle when it sounds made up", body: "A price you come up with in their garage sounds like an opening offer. The same price on a sheet, next to two others, sounds like the price." },
+  { head: "Every $100 off comes out of your pocket", body: "The heater, the permit and the ad cost the same no matter what. On a $1,595 job there's about $255 left after all that and your time. Knock off $100 and you gave away 40% of it." },
+  { head: "It's what people want", body: "In a survey of 1,040 homeowners, 77% said hidden costs frustrate them, and 93% said an instant estimate affects who they hire." },
+  { head: "You can quote from the truck", body: "They text a photo, you text back three prices. Whoever answers first with a real number has a big head start." },
+];
+const doubts = [
+  ["\"Every job is different.\"", "Most aren't. The price covers a normal swap in a garage. Anything else is an add-on, and those have prices too."],
+  ["\"I'll lose people.\"", "You'll lose some who only want the cheapest. At the $1,194 Orlando average, an ad job loses you about $145 once your time counts. Let somebody else have those."],
+  ["\"What if I could've gotten more?\"", "That's what the second and third options are for. They pick up, you don't have to push."],
+];
+const addons = [
+  ["Attic, second floor or tight spot", "+$200"],
+  ["After 8 PM", "+$150"],
+  ["Bigger gas line for tankless", "+$400 to $800"],
+  ["New wiring or breaker", "Electrician's price"],
+  ["Moving the heater", "Quote on site"],
+];
 
 const sheet = {
   en: {
-    title: "Your water heater options", sub: "One price for each, installed. You pick.", warranty: "Warranty:", ask: "Ask Leo",
-    incTitle: "Every option includes", inc: ["Removing and hauling away the old heater", "Installation and testing", "Bringing the connections up to code"],
-    moreTitle: "What could change the price", more: "A new gas line or venting, moving the heater, or repairs we find. Leo tells you the cost before any work starts.",
+    title: "Your water heater options", sub: "One price for each, installed. You pick.", warranty: "Manufacturer warranty:", ask: "Ask Leo", from: "From",
+    incTitle: "Every option includes", inc: ["The heater, installation and testing", "County permit", "Drain pan and expansion tank, where code calls for them", "Hauling away the old heater"],
+    moreTitle: "What could change the price", more: "Attic or second-floor access, new wiring, a bigger gas line, or moving the heater. Leo tells you the cost before any work starts.",
     foot: "Leo Bonet, owner · License CFC1434246 · Licensed & insured", date: "Quoted",
   },
   es: {
-    title: "Sus opciones de calentador", sub: "Un precio para cada uno, ya instalado. Usted escoge.", warranty: "Garantía:", ask: "Pregúntele a Leo",
-    incTitle: "Todas las opciones incluyen", inc: ["Retirar y llevarnos el calentador viejo", "Instalación y prueba", "Conexiones según el código"],
-    moreTitle: "Qué podría cambiar el precio", more: "Una línea de gas o ventilación nueva, mover el calentador, o reparaciones que encontremos. Leo le dice el costo antes de empezar.",
+    title: "Sus opciones de calentador", sub: "Un precio para cada uno, ya instalado. Usted escoge.", warranty: "Garantía del fabricante:", ask: "Pregúntele a Leo", from: "Desde",
+    incTitle: "Todas las opciones incluyen", inc: ["El calentador, la instalación y la prueba", "Permiso del condado", "Bandeja y tanque de expansión, si el código los exige", "Llevarnos el calentador viejo"],
+    moreTitle: "Qué podría cambiar el precio", more: "Acceso por el ático o segundo piso, cableado nuevo, una línea de gas más grande, o mover el calentador. Leo le dice el costo antes de empezar.",
     foot: "Leo Bonet, dueño · Licencia CFC1434246 · Con licencia y seguro", date: "Cotizado",
   },
 };
@@ -36,32 +81,78 @@ const button = "inline-flex items-center justify-center border border-border bg-
       <header class="bg-primary-dark text-white">
         <div class="max-w-5xl mx-auto px-4 py-8 md:py-12">
           <h1 class="text-4xl md:text-5xl font-extrabold text-balance">Water heater price sheet</h1>
-          <p class="text-white/85 text-lg mt-3 max-w-2xl">Set three prices once and quote the same way every time. The customer picks between your options instead of arguing over one number.</p>
+          <p class="text-white/85 text-lg mt-3 max-w-2xl">Three prices, already worked out from what Orlando plumbers charge and what it costs to win a job. Quote the same way every time, and let the customer pick.</p>
         </div>
       </header>
 
+      <section class="bg-white border-b border-border">
+        <div class="max-w-5xl mx-auto px-4 py-10 md:py-14">
+          <h2 class="text-3xl md:text-4xl font-bold text-text text-balance">Why set the price before you get there</h2>
+          <ol class="mt-7 grid md:grid-cols-2 gap-x-12 gap-y-7">
+            {reasons.map((x, i) => (
+              <li><h3 class="text-xl font-bold text-text">{i + 1}. {x.head}</h3><p class="text-text-secondary mt-1.5">{x.body}</p></li>
+            ))}
+          </ol>
+
+          <div class="mt-10 bg-primary-dark text-white rounded-xl p-5 md:p-8">
+            <h3 class="text-xl font-bold">Where $1,595 goes</h3>
+            <div class="mt-4 flex h-12 rounded-lg overflow-hidden" role="img" aria-label="Heater, parts, permit and gas $840. Ads $200. Leo's time $300. Left over $255.">
+              <div class="bg-white/25" style="flex:840"></div><div class="bg-white/50 border-l-2 border-primary-dark" style="flex:200"></div><div class="bg-white border-l-2 border-primary-dark" style="flex:300"></div><div class="bg-accent border-l-2 border-primary-dark" style="flex:255"></div>
+            </div>
+            <dl class="mt-4 grid grid-cols-2 md:grid-cols-4 gap-4">
+              {[["bg-white/25", "Heater, parts, permit, gas", "$840"], ["bg-white/50", "Ads to book the job", "$200"], ["bg-white", "Your time, 4 hours", "$300"], ["bg-accent", "Truck, insurance, profit", "$255"]].map(([c, n, v]) => (
+                <div><dt class="text-sm text-white/85 flex items-start gap-2"><span class={`w-3.5 h-3.5 mt-0.5 rounded-sm shrink-0 ${c}`} aria-hidden="true"></span>{n}</dt><dd class="text-2xl font-extrabold tabular-nums mt-1">{v}</dd></div>
+              ))}
+            </dl>
+            <p class="mt-5 text-white/85 max-w-2xl">Most plumbing companies end up with 5% to 12% profit, and well-run ones reach 15% to 20%. Price it at $1,194 and the last piece is gone.</p>
+          </div>
+
+          <h3 class="text-2xl font-bold text-text mt-10">If you're thinking</h3>
+          <dl class="mt-4 divide-y divide-border border-y border-border">
+            {doubts.map(([q, a]) => <div class="py-4 md:grid md:grid-cols-[18rem_minmax(0,1fr)] md:gap-8"><dt class="font-bold text-text">{q}</dt><dd class="text-text-secondary mt-1 md:mt-0">{a}</dd></div>)}
+          </dl>
+          <p class="mt-6 text-text text-lg max-w-2xl"><span class="font-bold">Try it on 10 quotes.</span> Same three prices, no discounts, and log every one. If you book fewer than you do now, change them.</p>
+        </div>
+      </section>
+
+      <section class="max-w-5xl mx-auto px-4 pt-10 md:pt-14">
+        <h2 class="text-3xl font-bold text-text">What others charge</h2>
+        <p class="text-text-secondary mt-2 max-w-2xl">Installed prices posted online, checked December 2026. Brodway's include its $250 permit allowance.</p>
+        <dl class="mt-6 divide-y divide-border border-y border-border">
+          {market.map(([who, job, price, url]) => (
+            <div class="py-3 flex items-baseline justify-between gap-4">
+              <dt><a href={url} rel="noopener" class="font-bold text-primary underline underline-offset-4">{who}</a><span class="block text-sm text-text-secondary">{job}</span></dt>
+              <dd class="font-bold text-text tabular-nums text-right">{price}</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+
       <section class="max-w-5xl mx-auto px-4 py-10 md:py-14">
-        <h2 class="text-3xl font-bold text-text">1. Set your prices</h2>
-        <p class="text-text-secondary mt-2 max-w-2xl">Only you see this part. Use your usual cost for a normal swap.</p>
+        <h2 class="text-3xl font-bold text-text">1. Check the prices</h2>
+        <p class="text-text-secondary mt-2 max-w-2xl">These are filled in for you, for a normal 50 gallon electric swap in a garage. Fix any cost that's off. Only you see this part.</p>
         <div class="grid md:grid-cols-3 gap-4 mt-6">
           {en.map((o, i) => (
             <fieldset class="bg-white border border-border rounded-xl p-5 min-w-0" data-option={i}>
               <legend class="sr-only">{o.name}</legend>
-              <h3 class="text-xl font-bold text-text mb-4" aria-hidden="true">{o.name}</h3>
+              <h3 class="text-xl font-bold text-text" aria-hidden="true">{o.name}</h3>
+              <p class="text-sm text-text-secondary mt-1 mb-4 md:min-h-[5rem]">{why[i]}</p>
               <div class="space-y-3">
                 {costs.map(([k, n]) => (
                   <div class="grid grid-cols-[1fr_7rem] items-center gap-3">
                     <label for={`${k}-${i}`} class:list={["text-text", k === "price" ? "font-bold" : ""]}>{n}</label>
-                    <input id={`${k}-${i}`} data-k={k} type="number" inputmode="decimal" min="0" step="any" placeholder="$" class={`${field} text-right`} />
+                    <input id={`${k}-${i}`} data-k={k} data-start={start[i][k as "price"]} value={start[i][k as "price"]} type="number" inputmode="decimal" min="0" step="any" placeholder="$" class={`${field} text-right`} />
                   </div>
                 ))}
                 <div class="grid grid-cols-[1fr_7rem] items-center gap-3">
                   <label for={`warranty-${i}`} class="text-text">Warranty</label>
-                  <input id={`warranty-${i}`} data-k="warranty" type="text" maxlength="24" placeholder="years" class={`${field} text-right`} />
+                  <input id={`warranty-${i}`} data-k="warranty" data-start={start[i].warranty} value={start[i].warranty} type="text" maxlength="24" placeholder="years" class={`${field} text-right`} />
                 </div>
               </div>
               <div class="mt-4 pt-4 border-t border-border">
                 <p class="flex justify-between items-baseline gap-3"><span class="font-bold text-text">You keep</span><span class="text-2xl font-extrabold text-primary-dark tabular-nums" data-keep>–</span></p>
+                <p class="text-sm text-text-secondary" >Before your time and ads</p>
+                <p class="flex justify-between items-baseline gap-3 mt-3"><span class="font-bold text-text">Left over</span><span class="text-xl font-extrabold text-primary-dark tabular-nums" data-left>–</span></p>
                 <p class="text-sm text-text-secondary mt-1" data-limit></p>
               </div>
             </fieldset>
@@ -69,9 +160,15 @@ const button = "inline-flex items-center justify-center border border-border bg-
         </div>
         <div class="flex flex-wrap items-center gap-3 mt-6">
           <button type="button" id="send" class={button}>Send these numbers to Gerell</button>
+          <button type="button" id="reset" class={button}>Back to the starting prices</button>
           <p id="status" role="status" class="text-sm font-semibold text-primary"></p>
         </div>
-        <p class="text-sm text-text-secondary mt-3">Saved on this phone, in this browser. Nothing goes on the website until Gerell adds it.</p>
+        <p class="text-sm text-text-secondary mt-3 max-w-2xl">Changes are saved on this phone, in this browser. Nothing goes on the website until Gerell adds it. Heater prices come from Home Depot, except the 12-year and tankless ones, which are estimates, like the parts, gas and your $75 an hour. The $200 for ads is about average for Local Services. Regular Google search ads can cost three times that per booked job, so watch those closely.</p>
+
+        <h3 class="text-2xl font-bold text-text mt-10">Add-ons, for when it isn't a normal swap</h3>
+        <dl class="mt-3 divide-y divide-border border-y border-border max-w-2xl">
+          {addons.map(([n, p]) => <div class="py-3 flex justify-between gap-4"><dt class="text-text">{n}</dt><dd class="font-bold text-text text-right">{p}</dd></div>)}
+        </dl>
       </section>
 
       <section class="bg-white border-y border-border">
@@ -124,7 +221,7 @@ const button = "inline-flex items-center justify-center border border-border bg-
                   <h3 class="text-xl font-bold text-text">{o.name}</h3>
                   <p class="text-text-secondary mt-1.5 mb-4">{o.detail}</p>
                   <p class="text-sm text-text mb-2" data-w={i} hidden><span class="font-bold">{s.warranty}</span> <span></span></p>
-                  <p class="mt-auto text-3xl font-extrabold text-primary-dark tabular-nums" data-p={i} data-ask={s.ask}>{s.ask}</p>
+                  <p class="mt-auto text-3xl font-extrabold text-primary-dark tabular-nums" data-p={i} data-ask={s.ask} data-from={i === 2 ? s.from : undefined}>{s.ask}</p>
                 </div>
               ))}
             </div>
@@ -159,8 +256,8 @@ const button = "inline-flex items-center justify-center border border-border bg-
 </style>
 
 <script>
-  const KEY = "bonet-water-heater-prices";
-  const KEYS = ["price", "unit", "parts", "other", "warranty"];
+  const KEY = "bonet-water-heater-prices-2";
+  const KEYS = ["price", "unit", "parts", "other", "time", "ads", "warranty"];
   const $ = (id: string) => document.getElementById(id) as HTMLElement;
   const money = (n: number) => `${n < 0 ? "-" : ""}$${Math.abs(Math.round(n)).toLocaleString("en-US")}`;
   const boxes = [...document.querySelectorAll<HTMLElement>("[data-option]")];
@@ -171,6 +268,7 @@ const button = "inline-flex items-center justify-center border border-border bg-
     const p = value(b, "price"), u = value(b, "unit");
     return p === null || u === null ? null : p - u - (value(b, "parts") ?? 0) - (value(b, "other") ?? 0);
   }
+  const left = (b: HTMLElement) => { const k = keep(b); return k === null ? null : k - (value(b, "time") ?? 0) - (value(b, "ads") ?? 0); };
   function render() {
     boxes.forEach((b, i) => {
       const k = keep(b), p = value(b, "price"), w = input(b, "warranty").value.trim();
@@ -178,8 +276,11 @@ const button = "inline-flex items-center justify-center border border-border bg-
       out.textContent = k === null ? "–" : money(k);
       out.classList.toggle("text-red-700", k !== null && k <= 0);
       b.querySelector("[data-limit]")!.textContent =
-        k === null ? "Add your price and the heater cost." : k <= 0 ? "You'd lose money at this price." : `To grow the ads, booking this job should cost under ${money(k / 2)}.`;
-      for (const el of document.querySelectorAll<HTMLElement>(`[data-p="${i}"]`)) el.textContent = p ? money(p) : el.dataset.ask!;
+        k === null ? "Add the price and the heater cost." : left(b)! < 0 ? "You'd lose money at this price." : `For the truck, insurance and profit. That's ${Math.round((left(b)! / p!) * 100)}% of the price.`;
+      const l = b.querySelector<HTMLElement>("[data-left]")!;
+      l.textContent = k === null ? "–" : money(left(b)!);
+      l.classList.toggle("text-red-700", k !== null && left(b)! < 0);
+      for (const el of document.querySelectorAll<HTMLElement>(`[data-p="${i}"]`)) el.textContent = p ? `${el.dataset.from ? `${el.dataset.from} ` : ""}${money(p)}` : el.dataset.ask!;
       for (const el of document.querySelectorAll<HTMLElement>(`[data-w="${i}"]`)) {
         el.hidden = !w;
         const lang = el.closest<HTMLElement>("[data-sheet]")!.dataset.sheet;
@@ -199,6 +300,13 @@ const button = "inline-flex items-center justify-center border border-border bg-
 
   for (const el of document.querySelectorAll<HTMLElement>("[data-date]"))
     el.textContent = new Date().toLocaleDateString(el.dataset.date === "es" ? "es-US" : "en-US", { month: "long", day: "numeric", year: "numeric" });
+
+  $("reset").onclick = () => {
+    for (const b of boxes) for (const k of KEYS) input(b, k).value = input(b, k).dataset.start!;
+    try { localStorage.removeItem(KEY); } catch {}
+    $("status").textContent = "Back to the starting prices.";
+    render();
+  };
 
   $("lang").onclick = () => {
     const sheets = [...document.querySelectorAll<HTMLElement>("[data-sheet]")];
