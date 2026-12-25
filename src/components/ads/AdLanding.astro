@@ -35,7 +35,8 @@ const reviews = REVIEW_EXCERPTS.flatMap((x) => {
 }).sort((a, b) => Number(b.author === campaign.leadReview) - Number(a.author === campaign.leadReview));
 // Never publish a page with a missing price.
 const options = page.options && (!ADS_LIVE || page.options.items.every((o) => o.price)) ? page.options : undefined;
-const faq = campaign.financing && (!ADS_LIVE || FINANCING_READY) ? [s.financing, ...page.faq] : page.faq;
+const financing = campaign.financing && (!ADS_LIVE || FINANCING_READY);
+const faq = financing ? [s.financing, ...page.faq] : page.faq;
 const callButton =
   "inline-flex items-center justify-center gap-3 bg-accent hover:bg-accent-light text-primary-dark font-bold text-lg px-7 py-4 rounded-lg shadow-md transition-colors";
 ---
@@ -153,6 +154,16 @@ const callButton =
               </div>
             ))}
           </div>
+          {financing && (
+            <div class="mt-8">
+              <h3 class="text-xl font-bold text-text">{s.financing.heading}</h3>
+              <dl class="mt-3 grid sm:grid-cols-2 gap-4">
+                {s.financing.ways.map(([n, d]) => (
+                  <div class="bg-white border border-border rounded-xl p-5"><dt class="font-bold text-text text-lg">{n}</dt><dd class="text-text-secondary mt-1">{d}</dd></div>
+                ))}
+              </dl>
+            </div>
+          )}
         </div>
       </section>
     )}

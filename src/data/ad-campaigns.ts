@@ -459,7 +459,7 @@ export function getCampaign(slug: string): Campaign {
 /** Labels on the landing pages that aren't specific to one campaign. */
 export const LP_STRINGS: Record<Locale, {
   preview: string; previewSent: string; leoPrice: string; faq: string; call: string; reviews: string;
-  financing: { q: string; a: string };
+  financing: { q: string; a: string; heading: string; ways: [string, string][] };
 }> = {
   en: {
     preview: "Preview only. The form doesn't send.",
@@ -468,7 +468,7 @@ export const LP_STRINGS: Record<Locale, {
     faq: "Common questions",
     call: "Call Leo:",
     reviews: "What customers say",
-    financing: { q: "Can I pay monthly?", a: "Yes, if you're approved. You apply on your phone with our financing partner, and seeing your options doesn't affect your credit score. The lender sets the rate and terms." },
+    financing: { q: "Can I pay monthly?", a: "Yes, if you're approved. You apply on your phone with our financing partner, and seeing your options doesn't affect your credit score. The lender sets the rate and terms.", heading: "Two ways to pay", ways: [["All at once", "When the job is done."], ["Monthly", "Apply on your phone. Subject to credit approval."]] },
   },
   es: {
     preview: "Vista previa. El formulario no envía nada.",
@@ -477,6 +477,6 @@ export const LP_STRINGS: Record<Locale, {
     faq: "Preguntas frecuentes",
     call: "Llame a Leo:",
     reviews: "Lo que dicen los clientes",
-    financing: { q: "¿Puedo pagar por mes?", a: "Sí, si lo aprueban. Usted aplica desde su teléfono con la financiera, y ver sus opciones no afecta su crédito. La financiera decide el interés y los plazos." },
+    financing: { q: "¿Puedo pagar por mes?", a: "Sí, si lo aprueban. Usted aplica desde su teléfono con la financiera, y ver sus opciones no afecta su crédito. La financiera decide el interés y los plazos.", heading: "Dos formas de pagar", ways: [["Todo de una vez", "Cuando terminemos el trabajo."], ["Por mes", "Aplique desde su teléfono. Sujeto a aprobación de crédito."]] },
   },
 };
