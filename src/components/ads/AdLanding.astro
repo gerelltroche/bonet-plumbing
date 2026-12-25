@@ -223,6 +223,12 @@ const callButton =
 
   {!ADS_LIVE && (
     <script is:inline>
+      // Inside the phone frames on /preview/ads/, hide the desktop scrollbar; real phones don't show one. It still scrolls.
+      if (window.self !== window.top) {
+        var css = document.createElement('style');
+        css.textContent = 'html{scrollbar-width:none}html::-webkit-scrollbar{display:none}';
+        document.head.appendChild(css);
+      }
       // Preview: show the note instead of sending Leo a fake lead.
       document.getElementById('lp-quote').addEventListener('submit', function (e) {
         e.preventDefault();
